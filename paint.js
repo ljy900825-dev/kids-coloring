@@ -138,9 +138,10 @@
   }
 
   // 펜을 한 번이라도 보면 그 뒤 touch(손가락·손바닥)는 칠하지 않는다. mouse 는 항상.
-  function allowPaint(state, pointerType) {
+  // finger(부모 설정 「손가락도 칠하기」)가 켜져 있으면 펜을 본 뒤에도 touch 로 칠한다.
+  function allowPaint(state, pointerType, finger) {
     if (pointerType === 'pen') state.penSeen = true;
-    return !(pointerType === 'touch' && state.penSeen);
+    return !!finger || !(pointerType === 'touch' && state.penSeen);
   }
 
   var Paint = { inkMap: inkMap, lineMask: lineMask, labelRegions: labelRegions, ownerMap: ownerMap, regionAt: regionAt, stroke: stroke, allowPaint: allowPaint,

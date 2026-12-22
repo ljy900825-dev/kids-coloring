@@ -128,6 +128,13 @@ assert.strictEqual(P.allowPaint(s, 'mouse'), true);
 assert.strictEqual(P.allowPaint(s, 'pen'), true);
 assert.strictEqual(P.allowPaint(s, 'touch'), false, '펜 본 뒤 touch 는 안 칠해짐');
 assert.strictEqual(P.allowPaint(s, 'mouse'), true, 'mouse 는 항상 칠해짐');
+// 손가락도 칠하기 설정
+var f = {};
+assert.strictEqual(P.allowPaint(f, 'pen', true), true);
+assert.strictEqual(P.allowPaint(f, 'touch', true), true, '설정 켜면 펜 본 뒤에도 touch 칠해짐');
+assert.strictEqual(P.allowPaint(f, 'touch', false), false, '설정 끄면 기존대로 펜 본 뒤 touch 안 칠해짐');
+assert.strictEqual(f.penSeen, true, '설정이 켜져 있어도 펜 본 것은 기억');
+console.log('통과: 손가락도 칠하기 — 켜면 펜 뒤 touch 칠함, 끄면 안 칠함');
 
 console.log('통과: 다른 칸 바뀐 점 ' + otherChanged + '개, 펜 규칙 3가지, 선 판정, 선 위 칸 찾기');
 console.log('통과: 그늘 사진 — 밝은 쪽 선 놓침 ' + missedL + ', 그늘 쪽 선 놓침 ' + missedR + ', 종이가 선 ' + falsePaper +

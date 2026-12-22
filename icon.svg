@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#fff4e6"/>
+  <!-- 붓 자국 두 줄(뒤) -->
+  <g fill="none" stroke-linecap="round" stroke-width="34">
+    <path d="M118 352 C170 300 210 390 262 340 S350 300 394 346" stroke="#6fd3ff"/>
+    <path d="M142 398 C190 352 226 430 272 388 S350 354 372 390" stroke="#a8e05f"/>
+  </g>
+  <!-- 크레파스 세 자루(부채꼴). 안전 원(반지름 205) 안. -->
+  <g stroke="#5a3a28" stroke-width="8" stroke-linejoin="round">
+    <g transform="translate(196 300) rotate(-26)">
+      <path d="M-26 -100 L0 -150 L26 -100 Z" fill="#ff5a5f"/>
+      <rect x="-26" y="-100" width="52" height="170" rx="8" fill="#ff5a5f"/>
+      <rect x="-26" y="-56" width="52" height="80" fill="#fff" fill-opacity=".45" stroke="none"/>
+    </g>
+    <g transform="translate(316 300) rotate(26)">
+      <path d="M-26 -100 L0 -150 L26 -100 Z" fill="#4a7dff"/>
+      <rect x="-26" y="-100" width="52" height="170" rx="8" fill="#4a7dff"/>
+      <rect x="-26" y="-56" width="52" height="80" fill="#fff" fill-opacity=".45" stroke="none"/>
+    </g>
+    <g transform="translate(256 282)">
+      <path d="M-26 -100 L0 -150 L26 -100 Z" fill="#ffd93d"/>
+      <rect x="-26" y="-100" width="52" height="170" rx="8" fill="#ffd93d"/>
+      <rect x="-26" y="-56" width="52" height="80" fill="#fff" fill-opacity=".45" stroke="none"/>
+    </g>
+  </g>
+</svg>

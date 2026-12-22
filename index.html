@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>색칠</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#fff4e6">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; overscroll-behavior: none;
     user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
@@ -24,7 +27,9 @@
   #clear.arm { background: #ff5a5f; animation: shake .2s infinite; }
   @keyframes shake { 25% { transform: rotate(-14deg) scale(1.15); } 75% { transform: rotate(14deg) scale(1.15); } }
   .big { width: 88px; height: 88px; font-size: 48px; border-radius: 24px; border: 0; padding: 0; background: #fff; box-shadow: 0 3px 8px #0003; }
-  #who { position: fixed; left: 10px; bottom: 6px; font-size: 22px; opacity: .55; pointer-events: none; }
+  #who { position: fixed; left: 0; bottom: 0; min-width: 56px; height: 56px; padding: 0 8px; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center; font-size: 22px; opacity: .55; touch-action: none; }
+  .del { position: absolute; top: 8px; right: 8px; z-index: 1; }
   #pick { position: fixed; inset: 0; overflow-y: auto; touch-action: pan-y; box-sizing: border-box; padding: 4vmin; gap: 4vmin;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: max-content; align-content: start; } /* max-content: 줄이 많을 때 줄 높이가 눌려 타일이 겹치지 않게 */
   .tile { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; background: #fff; box-shadow: 0 6px 24px #e8c9a8; overflow: hidden;
@@ -38,7 +43,7 @@
   #pick, #crop { display: none; }
   body[data-v=pick] #pick { display: grid; }
   body[data-v=crop] #crop { display: block; }
-  body:not([data-v=paint]) #stage, body:not([data-v=paint]) #side, body:not([data-v=paint]) #tools { display: none; }
+  body:not([data-v=paint]) #stage, body:not([data-v=paint]) #side, body:not([data-v=paint]) #tools, body:not([data-v=paint]) #who { display: none; }
   @media (orientation: portrait) {
     body { flex-direction: column; }
     #stage { height: auto; width: min(94vw, (100vh - 320px) * 4 / 3); }
@@ -70,6 +75,17 @@ let key = null, dirty = false, timer = 0, urls = [];
 // 되돌리기: 획마다 바뀐 사각형의 획 전 점만 보관(최근 20개). before = 획 시작 때 그림 사본(하나를 계속 씀).
 let brush = 28, hist = [], strokeRect = null, armT = 0;
 const before = new Uint8ClampedArray(W * H * 4);
+// 부모용 길게 누르기(1.5초). 떼거나 스크롤(pointercancel)·밖으로 나가면 취소.
+function hold(el, fn) {
+  let t = 0;
+  el.addEventListener('pointerdown', () => { clearTimeout(t); t = setTimeout(fn, 1500); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => el.addEventListener(n, () => clearTimeout(t)));
+}
+// 손가락도 칠하기(부모 설정): 입력 표시 #who 를 길게 누르면 켜고/끔. 켜져 있으면 ✋ 가 같이 보인다.
+let finger = localStorage.getItem('finger') === '1', icon = '';
+function showWho() { who.textContent = icon + (finger ? '✋' : ''); }
+hold(who, () => { finger = !finger; localStorage.setItem('finger', finger ? '1' : ''); showWho(); });
+showWho();
 
 // 색 12개와 지우개(=흰색)는 한 묶음: 고른 것 하나만 .on. 색을 고르면 지우개는 저절로 꺼진다.
 const palette = document.getElementById('palette');
@@ -169,13 +185,35 @@ async function showPick() {
     const im = t.appendChild(new Image());
     im.onerror = () => t.remove();
     im.src = src;
-    t.onclick = () => open(k, src);
+    let held = false; // 길게 누른 뒤 손을 떼도 도안이 열리지 않게
+    t.onpointerdown = () => { held = false; };
+    t.onclick = () => { if (!held) open(k, src); };
+    if (k[0] === 'u') hold(t, () => { held = true; showTrash(t, k); });
   }
   pick.insertAdjacentHTML('beforeend', '<label class="tile">＋<input type="file" accept="image/*"></label>');
   pick.querySelector('input').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) startCrop(f); };
   document.body.dataset.v = 'pick';
 }
 document.getElementById('back').onclick = showPick;
+
+// 불러온 도안 지우기(부모): 타일 구석 🗑️. 다른 곳을 누르거나 3초 지나면 사라진다. 누르면 도안과 그 칠 그림을 지운다.
+let trash = null;
+function dropTrash() { trash?.remove(); trash = null; }
+document.addEventListener('pointerdown', e => { if (trash && e.target !== trash) dropTrash(); }, true);
+function showTrash(t, k) {
+  dropTrash();
+  const b = trash = t.appendChild(document.createElement('button'));
+  b.id = 'del'; b.className = 'big del'; b.textContent = '🗑️';
+  b.onclick = async e => {
+    e.stopPropagation();
+    dropTrash();
+    await idb('pages', 'readwrite', s => s.delete(+k.slice(1))).catch(() => {});
+    await idb('paints', 'readwrite', s => s.delete(k)).catch(() => {});
+    showPick();
+  };
+  const tm = setTimeout(() => { if (trash === b) dropTrash(); }, 3000);
+  b.onpointerdown = () => clearTimeout(tm); // 누르는 도중 3초가 지나 사라지지 않게
+}
 
 // 도안 열기: 1600×1200 오프스크린 → 잉크 양 → 선 → 칸 번호 → 소유표. 선 캔버스는 검정+알파=잉크 양.
 function open(k, src) {
@@ -280,7 +318,7 @@ function end(e) {
 ['pointerdown', 'pointermove'].forEach(t => document.addEventListener(t, e => Paint.allowPaint(gate, e.pointerType), true));
 
 paintCv.addEventListener('pointerdown', e => {
-  if (!own || !Paint.allowPaint(gate, e.pointerType)) return;
+  if (!own || !Paint.allowPaint(gate, e.pointerType, finger)) return;
   if (active !== null && !(e.pointerType === 'pen' && activeType !== 'pen')) return; // 한 번에 한 포인터, 펜은 먼저 닿은 손바닥을 밀어낸다
   const p = toXY(e);
   region = Paint.regionAt(own, W, H, p.x, p.y, 12);
@@ -289,12 +327,13 @@ paintCv.addEventListener('pointerdown', e => {
   before.set(img.data);
   active = e.pointerId; activeType = e.pointerType; last = p;
   paintCv.setPointerCapture(e.pointerId);
-  who.textContent = { pen: '✏️', touch: '☝️', mouse: '🖱️' }[e.pointerType] || '❓';
+  icon = { pen: '✏️', touch: '☝️', mouse: '🖱️' }[e.pointerType] || '❓';
+  showWho();
   draw(p, p);
 });
 paintCv.addEventListener('pointermove', e => {
   if (e.pointerId !== active) return;
-  if (!Paint.allowPaint(gate, activeType)) { finish(); return; } // 손가락 획 도중 펜이 나타나면 멈춤
+  if (!Paint.allowPaint(gate, activeType, finger)) { finish(); return; } // 손가락 획 도중 펜이 나타나면 멈춤
   const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
   for (const ev of (evs.length ? evs : [e])) {
     const p = toXY(ev);
@@ -306,6 +345,8 @@ paintCv.addEventListener('pointerup', end);
 paintCv.addEventListener('pointercancel', end);
 document.addEventListener('contextmenu', e => e.preventDefault());
 showPick();
+// 오프라인: sw.js 가 앱 파일·기본 도안을 캐시. https 또는 localhost 에서만.
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
