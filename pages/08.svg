@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<path id="win" d="M340 360 L660 360 Q680 360 680 380 L680 640 Q680 660 660 660 L340 660 Q320 660 320 640 L320 380 Q320 360 340 360 Z"/>
+<path id="crest" d="M488 465 C470 425 485 385 530 378 C512 400 512 430 522 462 Z"/>
+<circle id="w1" cx="400" cy="880" r="65"/>
+<circle id="w2" cx="590" cy="880" r="65"/>
+<circle id="w3" cx="960" cy="880" r="65"/>
+<circle id="w4" cx="1160" cy="880" r="65"/>
+<path id="fl1" d="M364 660 C345 690 352 725 385 738 C415 715 420 690 412 660 Z"/>
+<path id="fl2" d="M636 660 C655 690 648 725 615 738 C585 715 580 690 588 660 Z"/>
+<mask id="mWin" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#000"/><use href="#win" fill="#fff"/></mask>
+<mask id="mHead" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#000"/><use href="#win" fill="#fff"/><use href="#crest" fill="#000"/></mask>
+<mask id="mFl" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#fl1" fill="#000"/><use href="#fl2" fill="#000"/></mask>
+<mask id="mFrame" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#w1" fill="#000"/><use href="#w2" fill="#000"/><use href="#w3" fill="#000"/><use href="#w4" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 해·구름 -->
+<circle cx="1440" cy="150" r="70"/>
+<path d="M60 145 A45 45 0 0 1 115 100 A60 60 0 0 1 225 110 A42 42 0 0 1 240 180 L85 180 A35 35 0 0 1 60 145 Z"/>
+<!-- 연기 -->
+<circle cx="1110" cy="315" r="42"/>
+<circle cx="1000" cy="225" r="56"/>
+<circle cx="850" cy="150" r="70"/>
+<!-- 지붕·운전칸 -->
+<path d="M250 300 Q250 250 300 250 L700 250 Q750 250 750 300 Z"/>
+<path d="M280 300 L720 300 L720 800 L280 800 Z"/>
+<use href="#win"/>
+<!-- 펭귄 -->
+<use href="#crest"/>
+<circle cx="500" cy="600" r="150" mask="url(#mHead)"/>
+<g mask="url(#mWin)">
+<path d="M418 615 A82 62 0 0 1 582 615 A82 62 0 0 1 418 615 Z"/>
+<path d="M468 624 Q500 602 532 624 Q500 646 468 624 Z"/>
+</g>
+<use href="#fl1"/><use href="#fl2"/>
+<path d="M462 592 h0.1" stroke-width="30"/><path d="M538 592 h0.1" stroke-width="30"/>
+<!-- 보일러 -->
+<path d="M720 520 L1240 520 Q1280 520 1280 560 L1280 800 L720 800 Z"/>
+<path d="M900 520 L900 800 M1090 520 L1090 800"/>
+<path d="M935 520 Q935 470 970 470 Q1005 470 1005 520 Z"/>
+<path d="M1150 520 L1160 440 L1130 395 L1230 395 L1200 440 L1210 520 Z"/>
+<path d="M1280 740 L1360 850 L1280 850 Z"/>
+<!-- 바닥틀·바퀴 -->
+<path d="M260 800 L1280 800 L1280 850 L260 850 Z" mask="url(#mFrame)"/>
+<use href="#w1"/><use href="#w2"/><use href="#w3"/><use href="#w4"/>
+<path d="M400 880 h0.1 M590 880 h0.1 M960 880 h0.1 M1160 880 h0.1" stroke-width="26"/>
+<!-- 철길 -->
+<path d="M-20 945 L1620 945"/>
+<path d="M200 1050 L212 1020 L220 1050 L230 1016 L240 1050"/>
+<path d="M1350 1080 L1362 1050 L1370 1080 L1380 1046 L1390 1080"/>
+</g>
+</svg>

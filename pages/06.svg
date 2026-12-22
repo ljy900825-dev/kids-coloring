@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<circle id="head" cx="575" cy="600" r="90"/>
+<circle id="shell" cx="830" cy="620" r="200"/>
+<circle id="fc1" cx="220" cy="560" r="44"/>
+<circle id="fc2" cx="1390" cy="620" r="44"/>
+<ellipse id="bbody" cx="1250" cy="320" rx="18" ry="75"/>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><use href="#shell" fill="#000"/></mask>
+<mask id="mShell" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/></mask>
+<mask id="mAnt" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><circle cx="512" cy="405" r="22" fill="#000"/><circle cx="650" cy="405" r="22" fill="#000"/></mask>
+<mask id="mPet" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#fc1" fill="#000"/><use href="#fc2" fill="#000"/></mask>
+<mask id="mWing" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#bbody" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 해 -->
+<circle cx="1470" cy="110" r="60"/>
+<!-- 땅 -->
+<path d="M-20 880 L1620 880"/>
+<!-- 꽃 1 -->
+<path d="M220 604 L220 880"/>
+<path d="M220 760 Q270 700 320 715 Q290 770 220 760 Z"/>
+<g mask="url(#mPet)">
+<ellipse cx="220" cy="485" rx="26" ry="40"/>
+<ellipse cx="291.3" cy="536.8" rx="26" ry="40" transform="rotate(72 291.3 536.8)"/>
+<ellipse cx="264.1" cy="620.7" rx="26" ry="40" transform="rotate(144 264.1 620.7)"/>
+<ellipse cx="175.9" cy="620.7" rx="26" ry="40" transform="rotate(216 175.9 620.7)"/>
+<ellipse cx="148.7" cy="536.8" rx="26" ry="40" transform="rotate(288 148.7 536.8)"/>
+</g>
+<use href="#fc1"/>
+<!-- 꽃 2 -->
+<path d="M1390 664 L1390 880"/>
+<path d="M1390 800 Q1340 740 1290 755 Q1320 810 1390 800 Z"/>
+<g mask="url(#mPet)">
+<ellipse cx="1390" cy="545" rx="26" ry="40"/>
+<ellipse cx="1461.3" cy="596.8" rx="26" ry="40" transform="rotate(72 1461.3 596.8)"/>
+<ellipse cx="1434.1" cy="680.7" rx="26" ry="40" transform="rotate(144 1434.1 680.7)"/>
+<ellipse cx="1345.9" cy="680.7" rx="26" ry="40" transform="rotate(216 1345.9 680.7)"/>
+<ellipse cx="1318.7" cy="596.8" rx="26" ry="40" transform="rotate(288 1318.7 596.8)"/>
+</g>
+<use href="#fc2"/>
+<!-- 나비 -->
+<g mask="url(#mWing)">
+<path d="M1250 300 C1200 200 1110 170 1095 220 C1080 280 1150 320 1250 330 Z"/>
+<path d="M1250 300 C1300 200 1390 170 1405 220 C1420 280 1350 320 1250 330 Z"/>
+<path d="M1250 335 C1180 340 1130 380 1150 420 C1170 450 1220 420 1250 370 Z"/>
+<path d="M1250 335 C1320 340 1370 380 1350 420 C1330 450 1280 420 1250 370 Z"/>
+</g>
+<use href="#bbody"/>
+<path d="M1242 248 Q1225 210 1205 200 M1258 248 Q1275 210 1295 200"/>
+<path d="M1203 199 h0.1 M1297 199 h0.1" stroke-width="20"/>
+<!-- 달팽이 몸 -->
+<path d="M560 680 C548 760 545 880 640 880 L1150 880 C1120 840 1060 790 990 790 L660 790 C630 790 615 730 625 680 Z" mask="url(#mBody)"/>
+<!-- 더듬이 -->
+<path d="M552 520 L515 420 M600 520 L645 420" mask="url(#mAnt)"/>
+<circle cx="512" cy="405" r="22"/><circle cx="650" cy="405" r="22"/>
+<use href="#shell" mask="url(#mShell)"/>
+<path d="M850 620 A40 40 0 0 1 770 620 A60 60 0 0 1 890 620 A80 80 0 0 1 730 620 A100 100 0 0 1 930 620 A120 120 0 0 1 690 620 A140 140 0 0 1 970 620 L1030 620" mask="url(#mShell)"/>
+<use href="#head"/>
+<path d="M543 592 h0.1" stroke-width="30"/><path d="M607 592 h0.1" stroke-width="30"/>
+<path d="M562 626 Q575 640 588 626"/>
+<ellipse cx="526" cy="636" rx="21" ry="14"/><ellipse cx="624" cy="636" rx="21" ry="14"/>
+<!-- 풀 -->
+<path d="M420 960 L432 930 L440 960 L450 926 L460 960"/>
+<path d="M1100 1000 L1112 970 L1120 1000 L1130 966 L1140 1000"/>
+<path d="M120 1080 L132 1050 L140 1080 L150 1046 L160 1080"/>
+<path d="M1400 1090 L1412 1060 L1420 1090 L1430 1056 L1440 1090"/>
+</g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<circle id="helm" cx="800" cy="390" r="170"/>
+<ellipse id="collar" cx="800" cy="558" rx="112" ry="26"/>
+<ellipse id="suit" cx="800" cy="625" rx="120" ry="95"/>
+<circle id="head" cx="800" cy="405" r="105"/>
+<circle id="pw1" cx="642" cy="688" r="32"/>
+<circle id="pw2" cx="958" cy="688" r="32"/>
+<path id="arm1" d="M705 610 L630 665 L660 712 L720 668 Z"/>
+<path id="arm2" d="M895 610 L970 665 L940 712 L880 668 Z"/>
+<ellipse id="bt1" cx="742" cy="735" rx="44" ry="33"/>
+<ellipse id="bt2" cx="858" cy="735" rx="44" ry="33"/>
+<path id="tail" d="M908 590 C965 590 990 570 995 525 C997 505 1025 502 1030 525 C1035 590 985 620 912 618 Z"/>
+<path id="planetLow" d="M80 280 A170 42 0 0 0 420 280 Z"/>
+<path id="planetUp" d="M155 280 A95 95 0 0 1 345 280 Z"/>
+<mask id="mSuit" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#helm" fill="#000"/><use href="#collar" fill="#000"/><use href="#bt1" fill="#000"/><use href="#bt2" fill="#000"/></mask>
+<mask id="mHelm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#collar" fill="#000"/></mask>
+<mask id="mEar" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/></mask>
+<mask id="mArm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#suit" fill="#000"/><use href="#pw1" fill="#000"/><use href="#pw2" fill="#000"/></mask>
+<mask id="mTail" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#suit" fill="#000"/><use href="#bt2" fill="#000"/></mask>
+<mask id="mStar" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#suit" fill="#000"/><use href="#helm" fill="#000"/><use href="#pw1" fill="#000"/><use href="#pw2" fill="#000"/><use href="#arm1" fill="#000"/><use href="#arm2" fill="#000"/><use href="#bt1" fill="#000"/><use href="#bt2" fill="#000"/><use href="#tail" fill="#000"/></mask>
+<mask id="mPlanet" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#planetLow" fill="#000"/></mask>
+<mask id="mRing" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#planetUp" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 고리 행성 -->
+<g transform="rotate(-15 250 280)">
+<circle cx="250" cy="280" r="95" mask="url(#mPlanet)"/>
+<ellipse cx="250" cy="280" rx="170" ry="42" mask="url(#mRing)"/>
+</g>
+<!-- 초승달 -->
+<path d="M1400 145 A115 115 0 1 0 1400 355 A140 140 0 0 1 1400 145 Z"/>
+<!-- 반짝이 -->
+<path d="M520 100 Q528 132 560 140 Q528 148 520 180 Q512 148 480 140 Q512 132 520 100 Z"/>
+<path d="M1100 160 Q1108 192 1140 200 Q1108 208 1100 240 Q1092 208 1060 200 Q1092 192 1100 160 Z"/>
+<path d="M1400 620 Q1408 652 1440 660 Q1408 668 1400 700 Q1392 668 1360 660 Q1392 652 1400 620 Z"/>
+<path d="M200 700 Q208 732 240 740 Q208 748 200 780 Q192 748 160 740 Q192 732 200 700 Z"/>
+<path d="M300 1030 Q308 1062 340 1070 Q308 1078 300 1110 Q292 1078 260 1070 Q292 1062 300 1030 Z"/>
+<!-- 큰 별 -->
+<path d="M800 480 L891.1 674.6 L1104.3 701.1 L947.4 847.9 L988.1 1058.9 L800 955 L611.9 1058.9 L652.6 847.9 L495.7 701.1 L708.9 674.6 Z" mask="url(#mStar)"/>
+<!-- 꼬리·팔 -->
+<use href="#tail" mask="url(#mTail)"/>
+<g mask="url(#mArm)"><use href="#arm1"/><use href="#arm2"/></g>
+<use href="#pw1"/><use href="#pw2"/>
+<!-- 우주복 -->
+<use href="#suit" mask="url(#mSuit)"/>
+<use href="#bt1"/><use href="#bt2"/>
+<use href="#collar"/>
+<use href="#helm" mask="url(#mHelm)"/>
+<!-- 고양이 머리 -->
+<g mask="url(#mEar)">
+<path d="M722 350 L712 250 L790 310 Z"/>
+<path d="M878 350 L888 250 L810 310 Z"/>
+</g>
+<use href="#head"/>
+<path d="M760 400 h0.1" stroke-width="30"/><path d="M840 400 h0.1" stroke-width="30"/>
+<path d="M800 430 h0.1" stroke-width="20"/>
+<path d="M780 446 Q790 460 800 446 Q810 460 820 446"/>
+<path d="M738 430 L702 424 M738 445 L704 452 M862 430 L898 424 M862 445 L896 452"/>
+<path d="M668 440 Q658 370 690 318"/>
+</g>
+</svg>
