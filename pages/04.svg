@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<circle id="p1" cx="660" cy="795" r="42"/>
+<circle id="p2" cx="940" cy="795" r="42"/>
+<ellipse id="plate" cx="800" cy="808" rx="165" ry="24"/>
+<path id="t1" d="M680 720 L920 720 L920 808 L680 808 Z"/>
+<path id="t2" d="M730 650 L870 650 L870 720 L730 720 Z"/>
+<path id="cdl" d="M787 612 L813 612 L813 650 L787 650 Z"/>
+<path id="flame" d="M800 562 C811 576 820 586 820 596 A19 19 0 0 1 780 596 C780 586 789 576 800 562 Z"/>
+<path id="a1" d="M655 575 C612 620 600 700 622 785 L692 778 C672 712 680 645 718 602 Z"/>
+<path id="a2" d="M945 575 C988 620 1000 700 978 785 L908 778 C928 712 920 645 882 602 Z"/>
+<path id="apron" d="M690 760 L910 760 C925 800 930 840 922 880 Q800 905 678 880 C670 840 675 800 690 760 Z"/>
+<ellipse id="f1" cx="700" cy="955" rx="78" ry="45"/>
+<ellipse id="f2" cx="900" cy="955" rx="78" ry="45"/>
+<circle id="head" cx="800" cy="400" r="150"/>
+<path id="band" d="M705 255 L895 255 L895 300 Q800 316 705 300 Z"/>
+<path id="puff" d="M705 255 A62 62 0 0 1 735 150 A78 78 0 0 1 865 150 A62 62 0 0 1 895 255 Z"/>
+<mask id="mPlate" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/></mask>
+<mask id="mCake" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/><use href="#plate" fill="#000"/></mask>
+<mask id="mArm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/><use href="#plate" fill="#000"/><use href="#t1" fill="#000"/><use href="#t2" fill="#000"/><use href="#cdl" fill="#000"/><use href="#flame" fill="#000"/></mask>
+<mask id="mApron" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/><use href="#plate" fill="#000"/><use href="#t1" fill="#000"/><use href="#t2" fill="#000"/><use href="#cdl" fill="#000"/><use href="#flame" fill="#000"/><use href="#a1" fill="#000"/><use href="#a2" fill="#000"/></mask>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/><use href="#plate" fill="#000"/><use href="#t1" fill="#000"/><use href="#t2" fill="#000"/><use href="#cdl" fill="#000"/><use href="#flame" fill="#000"/><use href="#a1" fill="#000"/><use href="#a2" fill="#000"/><use href="#apron" fill="#000"/><use href="#f1" fill="#000"/><use href="#f2" fill="#000"/><use href="#head" fill="#000"/></mask>
+<mask id="mHead" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#band" fill="#000"/><use href="#puff" fill="#000"/></mask>
+<mask id="mEar" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#band" fill="#000"/><use href="#puff" fill="#000"/><use href="#head" fill="#000"/></mask>
+<mask id="mFrost" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><path d="M1220 905 C1210 855 1255 825 1300 815 C1345 825 1390 855 1380 905 Z" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 깃발 줄 -->
+<path d="M-10 58.6 L560 140"/>
+<path d="M40 65.7 L130 78.6 L85 162 Z"/><path d="M190 87.1 L280 100 L235 183 Z"/>
+<path d="M1040 140 L1610 58.6"/>
+<path d="M1560 65.7 L1470 78.6 L1515 162 Z"/><path d="M1410 87.1 L1320 100 L1365 183 Z"/>
+<!-- 바닥 -->
+<path d="M-20 1015 L1620 1015" mask="url(#mBody)"/>
+<!-- 몸 -->
+<ellipse cx="800" cy="720" rx="210" ry="220" mask="url(#mBody)"/>
+<use href="#f1"/><use href="#f2"/>
+<path d="M670 980 h0.1 M700 990 h0.1 M730 980 h0.1 M870 980 h0.1 M900 990 h0.1 M930 980 h0.1" stroke-width="16"/>
+<g mask="url(#mApron)"><use href="#apron"/></g>
+<!-- 케이크 -->
+<g mask="url(#mCake)">
+<use href="#t1"/>
+<path d="M680 745 Q700 775 720 745 Q740 775 760 745 Q780 775 800 745 Q820 775 840 745 Q860 775 880 745 Q900 775 920 745"/>
+<use href="#t2"/><use href="#cdl"/><use href="#flame"/>
+</g>
+<g mask="url(#mPlate)"><use href="#plate"/></g>
+<use href="#p1"/><use href="#p2"/>
+<!-- 머리 -->
+<g mask="url(#mEar)">
+<circle cx="672" cy="285" r="52"/><circle cx="928" cy="285" r="52"/>
+</g>
+<use href="#head" mask="url(#mHead)"/>
+<use href="#puff"/><use href="#band"/>
+<path d="M738 385 h0.1" stroke-width="32"/><path d="M862 385 h0.1" stroke-width="32"/>
+<ellipse cx="800" cy="452" rx="72" ry="54"/>
+<ellipse cx="800" cy="428" rx="24" ry="15"/>
+<path d="M800 443 L800 465 M772 466 Q786 482 800 465 Q814 482 828 466"/>
+<ellipse cx="702" cy="440" rx="26" ry="16"/><ellipse cx="898" cy="440" rx="26" ry="16"/>
+<!-- 컵케이크 -->
+<path d="M1230 905 L1370 905 L1350 1015 L1250 1015 Z"/>
+<path d="M1220 905 C1210 855 1255 825 1300 815 C1345 825 1390 855 1380 905 Z"/>
+
+
+<!-- 하트 -->
+
+
+<path d="M1360 470 C1300 430 1310 385 1360 415 C1410 385 1420 430 1360 470 Z"/>
+<path d="M260 1100 L272 1070 L280 1100 L290 1066 L300 1100"/>
+</g>
+</svg>

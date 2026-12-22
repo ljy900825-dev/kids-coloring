@@ -12,33 +12,53 @@
   #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 24px; touch-action: none; }
   #paint { background: #fff; box-shadow: 0 6px 24px #e8c9a8; }
   #lines { pointer-events: none; }
+  #side { display: flex; flex-direction: column; align-items: center; gap: 20px; }
   #palette { display: grid; grid-template-columns: repeat(2, 72px); gap: 20px; }
   #palette button { width: 72px; height: 72px; border-radius: 50%; border: 4px solid #fff; padding: 0;
     box-shadow: 0 3px 8px #0002; transition: transform .12s; touch-action: none; }
   #palette button.on { transform: scale(1.22); box-shadow: 0 0 0 5px #444; }
+  .big { width: 88px; height: 88px; font-size: 48px; border-radius: 24px; border: 0; padding: 0; background: #fff; box-shadow: 0 3px 8px #0003; }
   #who { position: fixed; left: 10px; bottom: 6px; font-size: 22px; opacity: .55; pointer-events: none; }
+  #pick { position: fixed; inset: 0; overflow-y: auto; touch-action: pan-y; box-sizing: border-box; padding: 4vmin; gap: 4vmin;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-content: start; }
+  .tile { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; background: #fff; box-shadow: 0 6px 24px #e8c9a8; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-size: 120px; color: #e8a26a; }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tile img + img { mix-blend-mode: multiply; }
+  .tile input { display: none; }
+  #crop { position: fixed; inset: 0; background: #333; }
+  #cropCv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  #cropBtns { position: absolute; right: 24px; bottom: 16px; display: flex; gap: 32px; }
+  #pick, #crop { display: none; }
+  body[data-v=pick] #pick { display: grid; }
+  body[data-v=crop] #crop { display: block; }
+  body:not([data-v=paint]) #stage, body:not([data-v=paint]) #side { display: none; }
   @media (orientation: portrait) {
     body { flex-direction: column; }
     #stage { height: auto; width: min(94vw, (100vh - 230px) * 4 / 3); }
+    #side { flex-direction: row; }
     #palette { grid-template-columns: none; grid-template-rows: repeat(2, 72px); grid-auto-flow: column; }
   }
 </style>
 </head>
-<body>
+<body data-v="pick">
+<div id="pick"></div>
+<div id="crop"><canvas id="cropCv"></canvas>
+  <div id="cropBtns"><button class="big" id="cropNo">✖️</button><button class="big" id="cropOk">✔️</button></div></div>
 <div id="stage"><canvas id="paint" width="1600" height="1200"></canvas><canvas id="lines" width="1600" height="1200"></canvas></div>
-<div id="palette"></div>
+<div id="side"><button class="big" id="back">🏠</button><div id="palette"></div></div>
 <div id="who"></div>
 <script src="paint.js"></script>
 <script>
-const W = 1600, H = 1200, R = 28;
+const W = 1600, H = 1200, R = 28, CROP_BAR = 120;
 const COLORS = ['#ff5a5f', '#ff9f43', '#ffd93d', '#a8e05f', '#3cc47c', '#6fd3ff',
                 '#4a7dff', '#a66cff', '#ff8fc8', '#ffc9a0', '#a86b3c', '#333333'];
 const paintCv = document.getElementById('paint'), pctx = paintCv.getContext('2d');
 const lctx = document.getElementById('lines').getContext('2d');
-const who = document.getElementById('who');
+const who = document.getElementById('who'), pick = document.getElementById('pick');
 const gate = {};
-let own = null, img = pctx.createImageData(W, H), color = [0, 0, 0], active = null, activeType = '', region = 0, last = null;
-img.data.fill(255);
+let own = null, img = null, color = [0, 0, 0], active = null, activeType = '', region = 0, last = null;
+let key = null, dirty = false, timer = 0, urls = [];
 
 const palette = document.getElementById('palette');
 COLORS.forEach((c, i) => {
@@ -53,18 +73,135 @@ COLORS.forEach((c, i) => {
   if (i === 0) b.onpointerdown();
 });
 
-// 도안 → 1600×1200 오프스크린 → 선 판정 → 칸 번호 → 소유표(로드 때 한 번)
-const page = new Image();
-page.onload = () => {
-  const off = document.createElement('canvas');
-  off.width = W; off.height = H;
-  const octx = off.getContext('2d');
-  octx.drawImage(page, 0, 0, W, H);
-  own = Paint.ownerMap(Paint.labelRegions(Paint.lineMask(octx.getImageData(0, 0, W, H).data, W, H), W, H), W, H);
-  lctx.drawImage(page, 0, 0, W, H);
-  pctx.putImageData(img, 0, 0);
+// IndexedDB: pages(불러온 도안 PNG, 자동 번호) / paints(도안 키 → 칠 그림 PNG). 트랜잭션이 끝나야(oncomplete) 결과를 준다.
+const dbp = new Promise((ok, no) => {
+  const r = indexedDB.open('kids-coloring', 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore('pages', { autoIncrement: true }); r.result.createObjectStore('paints'); };
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+});
+function idb(store, mode, f) {
+  return dbp.then(db => new Promise((ok, no) => {
+    const t = db.transaction(store, mode), r = f(t.objectStore(store));
+    t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error);
+  }));
+}
+const all = (store, m) => idb(store, 'readonly', s => s[m]()).catch(() => []);
+const url = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
+navigator.storage?.persist?.();
+
+// 칠 캔버스를 지금 도안 키로 저장. 바뀐 게 있을 때만(불러오는 중 흰 캔버스로 덮어쓰지 않게).
+function save() {
+  clearTimeout(timer);
+  if (!dirty) return Promise.resolve();
+  dirty = false;
+  const k = key;
+  return new Promise(ok => paintCv.toBlob(ok, 'image/png'))
+    .then(b => idb('paints', 'readwrite', s => s.put(b, k))).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+addEventListener('pagehide', save);
+
+// 도안 고르기: 기본 01~08(없는 건 숨김) → 불러온 도안 → ＋. 타일 = 칠 그림 위에 도안을 곱하기로 겹침.
+async function showPick() {
+  await save();
+  const [pk, pv, ak, av] = await Promise.all([all('pages', 'getAllKeys'), all('pages', 'getAll'), all('paints', 'getAllKeys'), all('paints', 'getAll')]);
+  const art = new Map(ak.map((k, i) => [k, av[i]]));
+  urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+  const list = [1, 2, 3, 4, 5, 6, 7, 8].map(n => ['pages/0' + n + '.svg', 'pages/0' + n + '.svg'])
+    .concat(pk.map((k, i) => ['u' + k, url(pv[i])]));
+  pick.textContent = '';
+  for (const [k, src] of list) {
+    const t = pick.appendChild(document.createElement('div'));
+    t.className = 'tile';
+    if (art.has(k)) t.appendChild(new Image()).src = url(art.get(k));
+    const im = t.appendChild(new Image());
+    im.onerror = () => t.remove();
+    im.src = src;
+    t.onclick = () => open(k, src);
+  }
+  pick.insertAdjacentHTML('beforeend', '<label class="tile">＋<input type="file" accept="image/*"></label>');
+  pick.querySelector('input').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) startCrop(f); };
+  document.body.dataset.v = 'pick';
+}
+document.getElementById('back').onclick = showPick;
+
+// 도안 열기: 1600×1200 오프스크린 → 잉크 양 → 선 → 칸 번호 → 소유표. 선 캔버스는 검정+알파=잉크 양.
+function open(k, src) {
+  key = k; own = null; dirty = false; active = null;
+  document.body.dataset.v = 'paint';
+  pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, W, H);
+  lctx.clearRect(0, 0, W, H);
+  const art = idb('paints', 'readonly', s => s.get(k)).catch(() => null), page = new Image();
+  page.onload = async () => {
+    const a = await art, bmp = a && await createImageBitmap(a).catch(() => null);
+    if (key !== k) return; // 그 사이 다른 도안을 열었음
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const octx = off.getContext('2d');
+    octx.drawImage(page, 0, 0, W, H);
+    const ink = Paint.inkMap(octx.getImageData(0, 0, W, H).data, W, H);
+    const li = lctx.createImageData(W, H);
+    for (let i = 0; i < W * H; i++) li.data[i * 4 + 3] = ink[i];
+    lctx.putImageData(li, 0, 0);
+    if (bmp) pctx.drawImage(bmp, 0, 0);
+    img = pctx.getImageData(0, 0, W, H);
+    own = Paint.ownerMap(Paint.labelRegions(Paint.lineMask(ink), W, H), W, H);
+  };
+  page.src = src;
+}
+
+// 내 도안 불러오기: 고른 그림을 화면에 contain 으로 보이고, 끌어서 사각형을 잡는다(밖은 어둡게). ✔ 면 잘라 저장 후 열기.
+const cropCv = document.getElementById('cropCv'), cctx = cropCv.getContext('2d');
+let src = null, box = null, sel = null, dragId = null;
+function cropLayout() {
+  const d = devicePixelRatio || 1;
+  cropCv.width = innerWidth * d; cropCv.height = innerHeight * d;
+  cctx.setTransform(d, 0, 0, d, 0, 0);
+  box = Paint.containBox(src.width, src.height, innerWidth, innerHeight - CROP_BAR);
+  sel = null;
+  drawCrop();
+}
+function drawCrop() {
+  cctx.clearRect(0, 0, innerWidth, innerHeight);
+  cctx.drawImage(src, box.x, box.y, box.w, box.h);
+  const r = Paint.cropRect(sel, box, src.width, src.height), s = box.w / src.width;
+  cctx.beginPath();
+  cctx.rect(box.x, box.y, box.w, box.h);
+  cctx.rect(box.x + r.x * s, box.y + r.y * s, r.w * s, r.h * s);
+  cctx.fillStyle = '#000a';
+  cctx.fill('evenodd');
+}
+async function startCrop(f) {
+  try { src = await createImageBitmap(f); } catch { return; }
+  document.body.dataset.v = 'crop';
+  cropLayout();
+}
+addEventListener('resize', () => { if (document.body.dataset.v === 'crop') cropLayout(); });
+cropCv.addEventListener('pointerdown', e => {
+  dragId = e.pointerId; sel = [e.clientX, e.clientY, e.clientX, e.clientY];
+  cropCv.setPointerCapture(e.pointerId);
+  drawCrop();
+});
+cropCv.addEventListener('pointermove', e => {
+  if (e.pointerId !== dragId) return;
+  sel[2] = e.clientX; sel[3] = e.clientY;
+  drawCrop();
+});
+cropCv.addEventListener('pointerup', () => { dragId = null; });
+cropCv.addEventListener('pointercancel', () => { dragId = null; });
+document.getElementById('cropNo').onclick = () => { src?.close(); src = null; showPick(); };
+document.getElementById('cropOk').onclick = async () => {
+  if (!src) return; // 두 번 누름
+  const r = Paint.cropRect(sel, box, src.width, src.height), b = Paint.containBox(r.w, r.h, W, H);
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  x.drawImage(src, r.x, r.y, r.w, r.h, b.x, b.y, b.w, b.h);
+  src.close(); src = null;
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
+  try { open('u' + await idb('pages', 'readwrite', s => s.add(blob)), url(blob)); } catch { showPick(); }
 };
-page.src = 'pages/01.svg';
 
 function toXY(e) {
   const r = paintCv.getBoundingClientRect();
@@ -73,8 +210,13 @@ function toXY(e) {
 function draw(a, b) {
   const d = Paint.stroke(img.data, own, W, H, a.x, a.y, b.x, b.y, R, region, color);
   pctx.putImageData(img, 0, 0, d.x, d.y, d.w, d.h);
+  dirty = true;
 }
-function end(e) { if (e.pointerId === active) active = null; }
+function end(e) {
+  if (e.pointerId !== active) return;
+  active = null;
+  clearTimeout(timer); timer = setTimeout(save, 800); // 획 끝나고 잠깐 뒤 저장
+}
 
 // 문서 전체에서 펜을 보면 기억한다(색 버튼을 펜으로 눌러도, 펜을 띄워 움직여도).
 ['pointerdown', 'pointermove'].forEach(t => document.addEventListener(t, e => Paint.allowPaint(gate, e.pointerType), true));
@@ -103,6 +245,7 @@ paintCv.addEventListener('pointermove', e => {
 paintCv.addEventListener('pointerup', end);
 paintCv.addEventListener('pointercancel', end);
 document.addEventListener('contextmenu', e => e.preventDefault());
+showPick();
 </script>
 </body>
 </html>

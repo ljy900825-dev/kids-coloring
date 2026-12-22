@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<path id="cloud" d="M610 810 Q800 840 990 810 A60 60 0 0 0 1050 700 A75 75 0 0 0 980 570 A100 100 0 0 0 800 495 A100 100 0 0 0 620 570 A75 75 0 0 0 550 700 A60 60 0 0 0 610 810 Z"/>
+<circle id="hand" cx="1135" cy="560" r="30"/>
+<circle id="hand2" cx="462" cy="752" r="30"/>
+<path id="rbc1" d="M70 380 A45 45 0 0 1 125 335 A55 55 0 0 1 225 350 A40 40 0 0 1 240 415 L95 415 A35 35 0 0 1 70 380 Z"/>
+<path id="rbc2" d="M370 380 A45 45 0 0 1 425 335 A55 55 0 0 1 525 350 A40 40 0 0 1 540 415 L395 415 A35 35 0 0 1 370 380 Z"/>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#cloud" fill="#000"/><use href="#hand" fill="#000"/><use href="#hand2" fill="#000"/></mask>
+<mask id="mRain" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#rbc1" fill="#000"/><use href="#rbc2" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<g mask="url(#mRain)">
+<path d="M110 390 A195 195 0 0 1 500 390"/>
+<path d="M150 390 A155 155 0 0 1 460 390"/>
+<path d="M190 390 A115 115 0 0 1 420 390"/>
+</g>
+<use href="#rbc1"/><use href="#rbc2"/>
+<path d="M855 330 Q1135 40 1415 330 Q1321.7 280 1228.3 330 Q1135 280 1041.7 330 Q948.3 280 855 330 Z"/>
+<path d="M1135 185 Q1095 250 1041.7 330"/>
+<path d="M1135 185 Q1175 250 1228.3 330"/>
+<path d="M1135 185 L1135 152"/><path d="M1135 142 h0.1" stroke-width="24"/>
+<g mask="url(#mBody)">
+<path d="M1135 330 L1135 580"/>
+<path d="M660 560 C610 480 520 450 495 480 C475 510 540 560 640 590 Z"/>
+<path d="M940 560 C990 480 1080 450 1105 480 C1125 510 1060 560 960 590 Z"/>
+<path d="M1040 665 C1090 645 1110 615 1112 575 L1152 580 C1147 635 1115 675 1060 705 Z"/>
+<path d="M580 700 C540 720 505 733 475 735 L475 772 C515 772 560 758 595 740 Z"/>
+</g>
+<use href="#hand"/><use href="#hand2"/>
+<use href="#cloud"/>
+<path d="M745 650 h0.1" stroke-width="34"/><path d="M855 650 h0.1" stroke-width="34"/>
+<path d="M767 700 Q800 730 833 700"/>
+<ellipse cx="695" cy="705" rx="32" ry="19"/><ellipse cx="905" cy="705" rx="32" ry="19"/>
+<path d="M1480 450 C1490 470 1504 485 1504 500 A24 24 0 0 1 1456 500 C1456 485 1470 470 1480 450 Z"/>
+<path d="M1300 650 C1310 670 1324 685 1324 700 A24 24 0 0 1 1276 700 C1276 685 1290 670 1300 650 Z"/>
+<path d="M1450 860 C1460 880 1474 895 1474 910 A24 24 0 0 1 1426 910 C1426 895 1440 880 1450 860 Z"/>
+<path d="M250 560 C260 580 274 595 274 610 A24 24 0 0 1 226 610 C226 595 240 580 250 560 Z"/>
+<path d="M200 880 C210 900 224 915 224 930 A24 24 0 0 1 176 930 C176 915 190 900 200 880 Z"/>
+<path d="M620 110 C630 130 644 145 644 160 A24 24 0 0 1 596 160 C596 145 610 130 620 110 Z"/>
+<ellipse cx="800" cy="1010" rx="300" ry="70"/>
+<ellipse cx="800" cy="1010" rx="170" ry="34"/>
+<path d="M1150 1110 L1162 1080 L1170 1110 L1180 1076 L1190 1110"/>
+<path d="M380 1120 L392 1090 L400 1120 L410 1086 L420 1120"/>
+</g>
+</svg>
