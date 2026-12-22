@@ -19,7 +19,7 @@
 <mask id="mCake" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/><use href="#plate" fill="#000"/></mask>
 <mask id="mArm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/><use href="#plate" fill="#000"/><use href="#t1" fill="#000"/><use href="#t2" fill="#000"/><use href="#cdl" fill="#000"/><use href="#flame" fill="#000"/></mask>
 <mask id="mApron" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/><use href="#plate" fill="#000"/><use href="#t1" fill="#000"/><use href="#t2" fill="#000"/><use href="#cdl" fill="#000"/><use href="#flame" fill="#000"/><use href="#a1" fill="#000"/><use href="#a2" fill="#000"/></mask>
-<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/><use href="#plate" fill="#000"/><use href="#t1" fill="#000"/><use href="#t2" fill="#000"/><use href="#cdl" fill="#000"/><use href="#flame" fill="#000"/><use href="#a1" fill="#000"/><use href="#a2" fill="#000"/><use href="#apron" fill="#000"/><use href="#f1" fill="#000"/><use href="#f2" fill="#000"/><use href="#head" fill="#000"/></mask>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#p1" fill="#000"/><use href="#p2" fill="#000"/><use href="#plate" fill="#000"/><use href="#t1" fill="#000"/><use href="#t2" fill="#000"/><use href="#cdl" fill="#000"/><use href="#flame" fill="#000"/><use href="#a1" fill="#000"/><use href="#a2" fill="#000"/><use href="#f1" fill="#000"/><use href="#f2" fill="#000"/><use href="#head" fill="#000"/></mask>
 <mask id="mHead" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#band" fill="#000"/><use href="#puff" fill="#000"/></mask>
 <mask id="mEar" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#band" fill="#000"/><use href="#puff" fill="#000"/><use href="#head" fill="#000"/></mask>
 <mask id="mFrost" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><path d="M1220 905 C1210 855 1255 825 1300 815 C1345 825 1390 855 1380 905 Z" fill="#000"/></mask>
@@ -36,7 +36,6 @@
 <ellipse cx="800" cy="720" rx="210" ry="220" mask="url(#mBody)"/>
 <use href="#f1"/><use href="#f2"/>
 <path d="M670 980 h0.1 M700 990 h0.1 M730 980 h0.1 M870 980 h0.1 M900 990 h0.1 M930 980 h0.1" stroke-width="16"/>
-<g mask="url(#mApron)"><use href="#apron"/></g>
 <!-- 케이크 -->
 <g mask="url(#mCake)">
 <use href="#t1"/>

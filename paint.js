@@ -99,6 +99,21 @@
     return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
   }
 
+  // 되돌리기용: 사각형 r 안 점만 떠 두고(cut), 그대로 다시 붙인다(paste). union 은 획 동안 바뀐 사각형 합치기.
+  function cut(rgba, w, r) {
+    var d = new Uint8ClampedArray(r.w * r.h * 4);
+    for (var y = 0; y < r.h; y++) d.set(rgba.subarray(((r.y + y) * w + r.x) * 4, ((r.y + y) * w + r.x + r.w) * 4), y * r.w * 4);
+    return { x: r.x, y: r.y, w: r.w, h: r.h, data: d };
+  }
+  function paste(rgba, w, s) {
+    for (var y = 0; y < s.h; y++) rgba.set(s.data.subarray(y * s.w * 4, (y + 1) * s.w * 4), ((s.y + y) * w + s.x) * 4);
+  }
+  function union(a, b) {
+    if (!a) return b;
+    var x = Math.min(a.x, b.x), y = Math.min(a.y, b.y);
+    return { x: x, y: y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y };
+  }
+
   // iw×ih 그림을 W×H 상자에 비율 유지(contain)·가운데로 놓을 자리.
   function containBox(iw, ih, W, H) {
     var s = Math.min(W / iw, H / ih), w = iw * s, h = ih * s;
@@ -125,6 +140,6 @@
   }
 
   var Paint = { inkMap: inkMap, lineMask: lineMask, labelRegions: labelRegions, ownerMap: ownerMap, regionAt: regionAt, stroke: stroke, allowPaint: allowPaint,
-    containBox: containBox, cropRect: cropRect };
+    containBox: containBox, cropRect: cropRect, cut: cut, paste: paste, union: union };
   if (typeof module !== 'undefined') module.exports = Paint; else window.Paint = Paint;
 })();

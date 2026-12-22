@@ -83,6 +83,44 @@ assert.deepStrictEqual(P.cropRect([300, 100, 330, 400], box, 400, 300), { x: 0, 
 assert.deepStrictEqual(P.cropRect(null, box, 400, 300), { x: 0, y: 0, w: 400, h: 300 }, '안 잡으면 전체');
 assert.deepStrictEqual(P.cropRect([0, 0, 50, 600], box, 400, 300), { x: 0, y: 0, w: 400, h: 300 }, '그림 밖 여백만 끌면 전체');
 
+// 지우개 = 흰색 획. 온 그림을 빨강으로 칠해 두고 A 에서 B·C 를 지나는 지우개 획 → A 밖 점 0개 바뀜.
+var red = new Uint8ClampedArray(W * H * 4);
+for (i = 0; i < W * H; i++) { red[i * 4] = 255; red[i * 4 + 3] = 255; }
+var redBefore = red.slice();
+P.stroke(red, own, W, H, 10, 10, 55, 35, 6, A, [255, 255, 255]);
+var eraseOther = 0, erased = 0;
+for (i = 0; i < W * H; i++) {
+  var diff = red[i * 4 + 1] !== redBefore[i * 4 + 1];
+  if (own[i] !== A && diff) eraseOther++;
+  if (diff) erased++;
+}
+assert.strictEqual(eraseOther, 0, '지우개 획이 다른 칸 점 0개 바꿈');
+assert.ok(erased > 50, '지우개가 A 안은 지움');
+
+// 되돌리기: 획 전 그림 → 칠하기(바뀐 사각형 합침) → 획 전 그림에서 그 사각형만 떠 붙이면 획 전과 같음
+var pic = new Uint8ClampedArray(W * H * 4).fill(255), pre = pic.slice();
+P.stroke(pic, own, W, H, 40, 10, 40, 30, 6, B, [0, 0, 255]); // 이전 획(남아야 함)
+P.stroke(pic, own, W, H, 5, 12, 25, 12, 6, A, [0, 200, 0]); // 새 획 바로 밑, 같은 칸의 이전 획(되돌린 뒤 초록이 남아야 함)
+pre = pic.slice();
+var ur = P.union(P.stroke(pic, own, W, H, 10, 10, 20, 15, 6, A, [255, 0, 0]), P.stroke(pic, own, W, H, 20, 15, 10, 35, 6, A, [255, 0, 0]));
+var snap = P.cut(pre, W, ur);
+assert.ok(snap.data.length < pic.length, '전체가 아니라 사각형만 보관');
+assert.ok(pic.some(function (v, k) { return v !== pre[k]; }), '검사가 의미 있음: 획이 그림을 바꿈');
+P.paste(pic, W, snap);
+var undoDiff = 0;
+for (i = 0; i < pic.length; i++) if (pic[i] !== pre[i]) undoDiff++;
+assert.strictEqual(undoDiff, 0, '칠하고 되돌리면 획 전과 한 점도 다르지 않음');
+assert.strictEqual(pic[(12 * W + 15) * 4 + 1], 200, '획 밑에 있던 이전 초록 획이 되살아남');
+
+// 전체 지우기 → 되돌리기
+var full = P.cut(pic, W, { x: 0, y: 0, w: W, h: H }), keep = pic.slice();
+pic.fill(255);
+assert.ok(pic.some(function (v, k) { return v !== keep[k]; }), '검사가 의미 있음: 전체 지우기가 그림을 바꿈');
+P.paste(pic, W, full);
+var clearDiff = 0;
+for (i = 0; i < pic.length; i++) if (pic[i] !== keep[i]) clearDiff++;
+assert.strictEqual(clearDiff, 0, '전체 지우기 후 되돌리면 복구');
+
 // 펜 규칙
 var s = {};
 assert.strictEqual(P.allowPaint(s, 'touch'), true, '펜 보기 전 touch 는 칠해짐');
@@ -94,3 +132,5 @@ assert.strictEqual(P.allowPaint(s, 'mouse'), true, 'mouse 는 항상 칠해짐')
 console.log('통과: 다른 칸 바뀐 점 ' + otherChanged + '개, 펜 규칙 3가지, 선 판정, 선 위 칸 찾기');
 console.log('통과: 그늘 사진 — 밝은 쪽 선 놓침 ' + missedL + ', 그늘 쪽 선 놓침 ' + missedR + ', 종이가 선 ' + falsePaper +
   '점 (예전 고정 문턱이면 ' + oldFalse + '점), SVG 어긋난 점 ' + sBad + ', 자르기 좌표 6가지');
+console.log('통과: 지우개가 다른 칸 바꾼 점 ' + eraseOther + '개(A 안 ' + erased + '점 지움), 칠하고 되돌린 차이 ' + undoDiff +
+  '점, 전체 지우기 되돌린 차이 ' + clearDiff + '점');
