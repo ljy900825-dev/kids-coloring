@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>색칠</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; overscroll-behavior: none;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  body { display: flex; align-items: center; justify-content: center; gap: 3vmin; background: #fff4e6; }
+  #stage { position: relative; aspect-ratio: 4 / 3; height: min(94%, (100vw - 230px) * 0.75); }
+  #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 24px; touch-action: none; }
+  #paint { background: #fff; box-shadow: 0 6px 24px #e8c9a8; }
+  #lines { pointer-events: none; }
+  #palette { display: grid; grid-template-columns: repeat(2, 72px); gap: 20px; }
+  #palette button { width: 72px; height: 72px; border-radius: 50%; border: 4px solid #fff; padding: 0;
+    box-shadow: 0 3px 8px #0002; transition: transform .12s; touch-action: none; }
+  #palette button.on { transform: scale(1.22); box-shadow: 0 0 0 5px #444; }
+  #who { position: fixed; left: 10px; bottom: 6px; font-size: 22px; opacity: .55; pointer-events: none; }
+  @media (orientation: portrait) {
+    body { flex-direction: column; }
+    #stage { height: auto; width: min(94vw, (100vh - 230px) * 4 / 3); }
+    #palette { grid-template-columns: none; grid-template-rows: repeat(2, 72px); grid-auto-flow: column; }
+  }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="paint" width="1600" height="1200"></canvas><canvas id="lines" width="1600" height="1200"></canvas></div>
+<div id="palette"></div>
+<div id="who"></div>
+<script src="paint.js"></script>
+<script>
+const W = 1600, H = 1200, R = 28;
+const COLORS = ['#ff5a5f', '#ff9f43', '#ffd93d', '#a8e05f', '#3cc47c', '#6fd3ff',
+                '#4a7dff', '#a66cff', '#ff8fc8', '#ffc9a0', '#a86b3c', '#333333'];
+const paintCv = document.getElementById('paint'), pctx = paintCv.getContext('2d');
+const lctx = document.getElementById('lines').getContext('2d');
+const who = document.getElementById('who');
+const gate = {};
+let own = null, img = pctx.createImageData(W, H), color = [0, 0, 0], active = null, activeType = '', region = 0, last = null;
+img.data.fill(255);
+
+const palette = document.getElementById('palette');
+COLORS.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.style.background = c;
+  b.onpointerdown = () => {
+    palette.querySelector('.on')?.classList.remove('on');
+    b.classList.add('on');
+    color = [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16));
+  };
+  palette.appendChild(b);
+  if (i === 0) b.onpointerdown();
+});
+
+// 도안 → 1600×1200 오프스크린 → 선 판정 → 칸 번호 → 소유표(로드 때 한 번)
+const page = new Image();
+page.onload = () => {
+  const off = document.createElement('canvas');
+  off.width = W; off.height = H;
+  const octx = off.getContext('2d');
+  octx.drawImage(page, 0, 0, W, H);
+  own = Paint.ownerMap(Paint.labelRegions(Paint.lineMask(octx.getImageData(0, 0, W, H).data, W, H), W, H), W, H);
+  lctx.drawImage(page, 0, 0, W, H);
+  pctx.putImageData(img, 0, 0);
+};
+page.src = 'pages/01.svg';
+
+function toXY(e) {
+  const r = paintCv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+}
+function draw(a, b) {
+  const d = Paint.stroke(img.data, own, W, H, a.x, a.y, b.x, b.y, R, region, color);
+  pctx.putImageData(img, 0, 0, d.x, d.y, d.w, d.h);
+}
+function end(e) { if (e.pointerId === active) active = null; }
+
+// 문서 전체에서 펜을 보면 기억한다(색 버튼을 펜으로 눌러도, 펜을 띄워 움직여도).
+['pointerdown', 'pointermove'].forEach(t => document.addEventListener(t, e => Paint.allowPaint(gate, e.pointerType), true));
+
+paintCv.addEventListener('pointerdown', e => {
+  if (!own || !Paint.allowPaint(gate, e.pointerType)) return;
+  if (active !== null && !(e.pointerType === 'pen' && activeType !== 'pen')) return; // 한 번에 한 포인터, 펜은 먼저 닿은 손바닥을 밀어낸다
+  const p = toXY(e);
+  region = Paint.regionAt(own, W, H, p.x, p.y, 12);
+  if (!region) return; // 선 위인데 가까운 칸도 없으면 그 획은 무시
+  active = e.pointerId; activeType = e.pointerType; last = p;
+  paintCv.setPointerCapture(e.pointerId);
+  who.textContent = { pen: '✏️', touch: '☝️', mouse: '🖱️' }[e.pointerType] || '❓';
+  draw(p, p);
+});
+paintCv.addEventListener('pointermove', e => {
+  if (e.pointerId !== active) return;
+  if (!Paint.allowPaint(gate, activeType)) { active = null; return; } // 손가락 획 도중 펜이 나타나면 멈춤
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  for (const ev of (evs.length ? evs : [e])) {
+    const p = toXY(ev);
+    draw(last, p);
+    last = p;
+  }
+});
+paintCv.addEventListener('pointerup', end);
+paintCv.addEventListener('pointercancel', end);
+document.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+</body>
+</html>
