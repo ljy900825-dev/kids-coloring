@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<path id="wool" d="M800.0 495.0 A64.5 64.5 0 0 1 902.0 515.3 A61.8 61.8 0 0 1 983.7 572.2 A58.2 58.2 0 0 1 1029.1 654.4 A56.6 56.6 0 0 1 1029.1 745.6 A58.2 58.2 0 0 1 983.7 827.8 A61.8 61.8 0 0 1 902.0 884.7 A64.5 64.5 0 0 1 800.0 905.0 A64.5 64.5 0 0 1 698.0 884.7 A61.8 61.8 0 0 1 616.3 827.8 A58.2 58.2 0 0 1 570.9 745.6 A56.6 56.6 0 0 1 570.9 654.4 A58.2 58.2 0 0 1 616.3 572.2 A61.8 61.8 0 0 1 698.0 515.3 A64.5 64.5 0 0 1 800.0 495.0 Z"/>
+<ellipse id="face" cx="800" cy="430" rx="110" ry="120"/>
+<path id="tuft" d="M800.0 276.0 A40.0 40.0 0 0 1 862.5 291.8 A24.0 24.0 0 0 1 878.0 327.3 A32.1 32.1 0 0 1 834.7 355.8 A43.0 43.0 0 0 1 765.3 355.8 A32.1 32.1 0 0 1 722.0 327.3 A24.0 24.0 0 0 1 737.5 291.8 A40.0 40.0 0 0 1 800.0 276.0 Z"/>
+<path id="basket" d="M680 690 L920 690 L885 830 L715 830 Z"/>
+<path id="tm" d="M800.0 608.0 A23 23 0 0 1 836.4 629.0 A23 23 0 0 1 836.4 671.0 A23 23 0 0 1 800.0 692.0 A23 23 0 0 1 763.6 671.0 A23 23 0 0 1 763.6 629.0 A23 23 0 0 1 800.0 608.0 Z"/>
+<path id="t1" d="M750.0 652.0 A17 17 0 0 1 776.0 667.0 A17 17 0 0 1 776.0 697.0 A17 17 0 0 1 750.0 712.0 A17 17 0 0 1 724.0 697.0 A17 17 0 0 1 724.0 667.0 A17 17 0 0 1 750.0 652.0 Z"/>
+<path id="t2" d="M850.0 652.0 A17 17 0 0 1 876.0 667.0 A17 17 0 0 1 876.0 697.0 A17 17 0 0 1 850.0 712.0 A17 17 0 0 1 824.0 697.0 A17 17 0 0 1 824.0 667.0 A17 17 0 0 1 850.0 652.0 Z"/>
+<ellipse id="h1" cx="684" cy="745" rx="30" ry="38"/>
+<ellipse id="h2" cx="916" cy="745" rx="30" ry="38"/>
+<rect id="lg1" x="712" y="850" width="62" height="135" rx="26"/>
+<rect id="lg2" x="826" y="850" width="62" height="135" rx="26"/>
+<mask id="mWool" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#face" fill="#000"/><use href="#tuft" fill="#000"/><use href="#basket" fill="#000"/><use href="#h1" fill="#000"/><use href="#h2" fill="#000"/><use href="#tm" fill="#000"/><use href="#t1" fill="#000"/><use href="#t2" fill="#000"/></mask>
+<mask id="mEar" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#face" fill="#000"/><use href="#tuft" fill="#000"/></mask>
+<mask id="mFace" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#tuft" fill="#000"/></mask>
+<mask id="mHandle" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#tm" fill="#000"/><use href="#t1" fill="#000"/><use href="#t2" fill="#000"/><use href="#face" fill="#000"/></mask>
+<mask id="mTside" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#tm" fill="#000" stroke="#000" stroke-width="5"/><use href="#basket" fill="#000" stroke="#000" stroke-width="5"/></mask>
+<mask id="mTmid" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#basket" fill="#000"/></mask>
+<mask id="mBasket" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#h1" fill="#000"/><use href="#h2" fill="#000"/></mask>
+<mask id="mLeg" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#wool" fill="#000"/></mask>
+<mask id="mGround" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#lg1" fill="#000"/><use href="#lg2" fill="#000"/></mask>
+<mask id="mHoof" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><use href="#lg1" fill="#fff"/><use href="#lg2" fill="#fff"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 해·구름 -->
+<circle cx="190" cy="180" r="80"/>
+<path d="M190 70 L190 40 M300 180 L330 180 M268 102 L290 80 M112 102 L90 80 M268 258 L290 280 M80 180 L50 180"/>
+<path d="M1250 210 A30 30 0 0 1 1280 160 A55 55 0 0 1 1380 150 A40 40 0 0 1 1440 195 A25 25 0 0 1 1430 240 L1270 240 A25 25 0 0 1 1250 210 Z"/>
+<!-- 땅·꽃 -->
+<path d="M-20 985 L1620 985" mask="url(#mGround)"/>
+<path d="M300.0 815.0 A25 25 0 0 1 339.0 837.5 A25 25 0 0 1 339.0 882.5 A25 25 0 0 1 300.0 905.0 A25 25 0 0 1 261.0 882.5 A25 25 0 0 1 261.0 837.5 A25 25 0 0 1 300.0 815.0 Z"/><path d="M300 860 h0.1" stroke-width="26"/><path d="M300 925 L300 985"/>
+<path d="M1300.0 795.0 A25 25 0 0 1 1339.0 817.5 A25 25 0 0 1 1339.0 862.5 A25 25 0 0 1 1300.0 885.0 A25 25 0 0 1 1261.0 862.5 A25 25 0 0 1 1261.0 817.5 A25 25 0 0 1 1300.0 795.0 Z"/><path d="M1300 840 h0.1" stroke-width="26"/><path d="M1300 905 L1300 985"/>
+<path d="M1440 1090 L1452 1060 L1460 1090 L1470 1056 L1480 1090"/>
+<path d="M140 1100 L152 1070 L160 1100 L170 1066 L180 1100"/>
+<!-- 다리 -->
+<g mask="url(#mLeg)"><use href="#lg1"/><use href="#lg2"/></g>
+<path d="M700 948 L900 948" mask="url(#mHoof)"/>
+<!-- 털 몸 -->
+<use href="#wool" mask="url(#mWool)"/>
+<!-- 바구니 -->
+<path d="M690 690 C680 530 920 530 910 690" mask="url(#mHandle)"/>
+<g mask="url(#mTside)"><use href="#t1"/><use href="#t2"/></g>
+<use href="#tm" mask="url(#mTmid)"/>
+<circle cx="800" cy="650" r="17"/><path d="M740 676 h0.1 M860 676 h0.1" stroke-width="20"/>
+<use href="#basket" mask="url(#mBasket)"/>
+<path d="M670 745 L930 745" mask="url(#mBasket)"/>
+<use href="#h1"/><use href="#h2"/>
+<!-- 머리 -->
+<g mask="url(#mEar)">
+<ellipse cx="672" cy="425" rx="64" ry="28" transform="rotate(25 672 425)"/>
+<ellipse cx="928" cy="425" rx="64" ry="28" transform="rotate(-25 928 425)"/>
+</g>
+<use href="#face" mask="url(#mFace)"/>
+<use href="#tuft"/>
+<path d="M760 430 h0.1" stroke-width="28"/><path d="M840 430 h0.1" stroke-width="28"/>
+<path d="M782 482 Q800 498 818 482"/>
+<ellipse cx="736" cy="472" rx="24" ry="15"/><ellipse cx="864" cy="472" rx="24" ry="15"/>
+</g>
+</svg>

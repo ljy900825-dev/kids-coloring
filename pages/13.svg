@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<path id="head" d="M640 420 C650 335 720 300 800 300 C880 300 950 335 960 420 L1010 470 L930 482 C900 540 850 565 800 565 C750 565 700 540 670 482 L590 470 Z"/>
+<path id="band" d="M716 322 Q800 282 884 322 L878 288 Q800 252 722 288 Z"/>
+<path id="cap" d="M736 290 Q760 175 660 152 Q830 125 866 290 Z"/>
+<circle id="pom" cx="645" cy="152" r="30"/>
+<path id="body" d="M705 540 C655 640 645 780 665 860 L935 860 C955 780 945 640 895 540 Z"/>
+<rect id="pillow" x="680" y="625" width="240" height="135" rx="45"/>
+<circle id="pw1" cx="682" cy="700" r="34"/>
+<circle id="pw2" cx="918" cy="700" r="34"/>
+<rect id="leg1" x="690" y="800" width="100" height="150" rx="40"/>
+<rect id="leg2" x="810" y="800" width="100" height="150" rx="40"/>
+<ellipse id="sl1" cx="728" cy="962" rx="60" ry="32"/>
+<ellipse id="sl2" cx="872" cy="962" rx="60" ry="32"/>
+<path id="tail" d="M930 800 C1040 830 1135 760 1112 625 Q1100 598 1078 612 C1072 700 1010 742 935 735 Z"/>
+<mask id="mEar" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><use href="#band" fill="#000"/><use href="#cap" fill="#000"/></mask>
+<mask id="mHead" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#band" fill="#000"/><use href="#cap" fill="#000"/></mask>
+<mask id="mCap" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#band" fill="#000"/><use href="#pom" fill="#000"/></mask>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><use href="#pillow" fill="#000"/><use href="#pw1" fill="#000"/><use href="#pw2" fill="#000"/></mask>
+<mask id="mPillow" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#pw1" fill="#000"/><use href="#pw2" fill="#000"/></mask>
+<mask id="mLeg" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#body" fill="#000"/><use href="#sl1" fill="#000"/><use href="#sl2" fill="#000"/></mask>
+<mask id="mTail" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#body" fill="#000"/><use href="#leg2" fill="#000"/><use href="#pw2" fill="#000"/></mask>
+<mask id="mTip" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><use href="#tail" fill="#fff"/></mask>
+<mask id="mFace" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><use href="#head" fill="#fff"/></mask>
+<mask id="mCloud" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#sl1" fill="#000"/><use href="#sl2" fill="#000"/><use href="#leg1" fill="#000"/><use href="#leg2" fill="#000"/><use href="#body" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 달·별 -->
+<path d="M1380 90 A175 175 0 1 0 1380 440 A230 230 0 0 1 1380 90 Z"/>
+<path d="M250 160 L271 199 L315 207 L284 239 L290 283 L250 264 L210 283 L216 239 L185 207 L229 199 Z"/>
+<path d="M480 378 L496 406 L528 413 L506 436 L509 468 L480 455 L451 468 L454 436 L432 413 L464 406 Z"/>
+<path d="M1150 518 L1166 546 L1198 553 L1176 576 L1179 608 L1150 595 L1121 608 L1124 576 L1102 553 L1134 546 Z"/>
+<path d="M260 680 Q268 712 300 720 Q268 728 260 760 Q252 728 220 720 Q252 712 260 680 Z"/>
+<path d="M1380 760 Q1388 792 1420 800 Q1388 808 1380 840 Q1372 808 1340 800 Q1372 792 1380 760 Z"/>
+<!-- 구름 -->
+<path d="M470 1040 A60 60 0 0 1 540 960 A90 90 0 0 1 700 920 A100 100 0 0 1 900 920 A90 90 0 0 1 1060 960 A60 60 0 0 1 1130 1040 A50 50 0 0 1 1080 1100 L520 1100 A50 50 0 0 1 470 1040 Z" mask="url(#mCloud)"/>
+<!-- 꼬리 -->
+<use href="#tail" mask="url(#mTail)"/>
+<path d="M1040 690 Q1090 705 1140 670" mask="url(#mTip)"/>
+<!-- 다리·몸 -->
+<g mask="url(#mLeg)"><use href="#leg1"/><use href="#leg2"/></g>
+<use href="#sl1"/><use href="#sl2"/>
+<use href="#body" mask="url(#mBody)"/>
+<path d="M720 590 h0.1 M880 590 h0.1 M700 820 h0.1 M900 820 h0.1" stroke-width="18"/>
+<use href="#pillow" mask="url(#mPillow)"/>
+<use href="#pw1"/><use href="#pw2"/>
+<!-- 귀 -->
+<g mask="url(#mEar)">
+<path d="M655 375 L635 225 L760 318 Z"/><path d="M945 375 L965 225 L840 318 Z"/>
+</g>
+<!-- 머리 -->
+<use href="#head" mask="url(#mHead)"/>
+<path d="M560 462 Q700 455 760 498 Q800 525 840 498 Q900 455 1040 462" mask="url(#mFace)"/>
+<path d="M728 420 Q750 442 772 420"/><path d="M828 420 Q850 442 872 420"/>
+<path d="M800 470 h0.1" stroke-width="30"/>
+<path d="M785 532 Q800 545 815 532"/>
+<!-- 수면 모자 -->
+<use href="#cap" mask="url(#mCap)"/>
+<use href="#band"/><use href="#pom"/>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<circle id="head" cx="800" cy="350" r="140"/>
+<path id="trunk" d="M768 425 C766 520 800 585 862 568 C892 560 904 532 890 516 C878 506 866 518 858 528 C836 545 826 515 832 425"/>
+<path id="bow" d="M800 212 L738 178 L738 246 Z M800 212 L862 178 L862 246 Z"/>
+<ellipse id="body" cx="800" cy="600" rx="112" ry="125"/>
+<path id="tutu" d="M690 625 L910 625 L1000 700 A40 26 0 0 1 925 725 A40 26 0 0 1 850 730 A40 26 0 0 1 750 730 A40 26 0 0 1 675 725 A40 26 0 0 1 600 700 Z"/>
+<rect id="arm1" x="570" y="535" width="170" height="52" rx="26" transform="rotate(20 735 561)"/>
+<rect id="arm2" x="860" y="535" width="170" height="52" rx="26" transform="rotate(-20 865 561)"/>
+<rect id="leg1" x="735" y="680" width="80" height="290" rx="40"/>
+<rect id="leg2" x="810" y="690" width="80" height="250" rx="40" transform="rotate(-48 850 712)"/>
+<ellipse id="mat" cx="800" cy="985" rx="250" ry="45"/>
+<mask id="mEar" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/></mask>
+<mask id="mHead" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#trunk" fill="#000"/><use href="#bow" fill="#000"/></mask>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><use href="#trunk" fill="#000"/><use href="#tutu" fill="#000"/></mask>
+<mask id="mArm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#body" fill="#000"/><use href="#head" fill="#000"/></mask>
+<mask id="mLeg" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#tutu" fill="#000"/><use href="#body" fill="#000"/></mask>
+<mask id="mMat" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#leg1" fill="#000"/><use href="#leg2" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 무대 막 -->
+<path d="M-10 -10 L330 -10 C300 200 220 380 -10 520 Z"/>
+<path d="M1610 -10 L1270 -10 C1300 200 1380 380 1610 520 Z"/>
+<path d="M-10 1040 L1610 1040"/>
+<!-- 매트 -->
+<use href="#mat" mask="url(#mMat)"/>
+<!-- 다리 -->
+<g mask="url(#mLeg)"><use href="#leg1"/><use href="#leg2"/></g>
+<!-- 팔 -->
+<g mask="url(#mArm)"><use href="#arm1"/><use href="#arm2"/></g>
+<!-- 몸·치마 -->
+<use href="#body" mask="url(#mBody)"/>
+<use href="#tutu"/>
+<!-- 귀 -->
+<g mask="url(#mEar)">
+<ellipse cx="642" cy="360" rx="95" ry="112"/><ellipse cx="958" cy="360" rx="95" ry="112"/>
+</g>
+<!-- 머리 -->
+<use href="#head" mask="url(#mHead)"/>
+<use href="#trunk"/>
+<path d="M745 335 h0.1" stroke-width="30"/><path d="M855 335 h0.1" stroke-width="30"/>
+<ellipse cx="724" cy="398" rx="27" ry="17"/><ellipse cx="900" cy="398" rx="27" ry="17"/>
+<!-- 머리 리본 -->
+<use href="#bow"/>
+<!-- 음표 -->
+<ellipse cx="460" cy="760" rx="26" ry="19" transform="rotate(-20 460 760)"/><path d="M484 752 L484 650 L530 670"/>
+<ellipse cx="1160" cy="700" rx="26" ry="19" transform="rotate(-20 1160 700)"/><path d="M1184 692 L1184 590 L1230 610"/>
+<!-- 반짝이 -->
+<path d="M1300 860 Q1308 892 1340 900 Q1308 908 1300 940 Q1292 908 1260 900 Q1292 892 1300 860 Z"/>
+<path d="M260 880 Q268 912 300 920 Q268 928 260 960 Q252 928 220 920 Q252 912 260 880 Z"/>
+</g>
+</svg>

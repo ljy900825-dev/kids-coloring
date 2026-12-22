@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<ellipse id="body" cx="800" cy="650" rx="270" ry="325"/>
+<ellipse id="ft1" cx="690" cy="978" rx="66" ry="34"/>
+<ellipse id="ft2" cx="910" cy="978" rx="66" ry="34"/>
+<path id="cone" d="M745 630 L855 630 L800 830 Z"/>
+<path id="scoop" d="M728 640 A72 72 0 1 1 872 640 Q860 664 848 646 Q836 666 824 648 Q812 666 800 648 Q788 666 776 648 Q764 666 752 646 Q740 664 728 640 Z"/>
+<circle id="pw1" cx="752" cy="752" r="34"/>
+<circle id="pw2" cx="848" cy="752" r="34"/>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#ft1" fill="#000"/><use href="#ft2" fill="#000"/></mask>
+<mask id="mEar" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#body" fill="#000"/></mask>
+<mask id="mBelly" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#cone" fill="#000"/><use href="#scoop" fill="#000"/><use href="#pw1" fill="#000"/><use href="#pw2" fill="#000"/></mask>
+<mask id="mCone" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#scoop" fill="#000"/><use href="#pw1" fill="#000"/><use href="#pw2" fill="#000"/></mask>
+<mask id="mFloor" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#ft1" fill="#000"/><use href="#ft2" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 가게 차양 -->
+<path d="M120 40 L1480 40 L1480 150 A68 40 0 0 1 1344 150 A68 40 0 0 1 1208 150 A68 40 0 0 1 1072 150 A68 40 0 0 1 936 150 A68 40 0 0 1 800 150 A68 40 0 0 1 664 150 A68 40 0 0 1 528 150 A68 40 0 0 1 392 150 A68 40 0 0 1 256 150 A68 40 0 0 1 120 150 Z"/>
+<path d="M392 40 L392 150 M664 40 L664 150 M936 40 L936 150 M1208 40 L1208 150"/>
+<!-- 바닥 -->
+<path d="M-20 1012 L1620 1012" mask="url(#mFloor)"/>
+<!-- 귀 -->
+<g mask="url(#mEar)"><circle cx="655" cy="360" r="48"/><circle cx="945" cy="360" r="48"/></g>
+<!-- 몸 -->
+<use href="#body" mask="url(#mBody)"/>
+<use href="#ft1"/><use href="#ft2"/>
+<path d="M660 990 h0.1 M690 998 h0.1 M720 990 h0.1 M880 990 h0.1 M910 998 h0.1 M940 990 h0.1" stroke-width="14"/>
+<ellipse cx="800" cy="805" rx="175" ry="125" mask="url(#mBelly)"/>
+<!-- 얼굴 -->
+<path d="M730 455 h0.1" stroke-width="32"/><path d="M870 455 h0.1" stroke-width="32"/>
+<path d="M800 492 h0.1" stroke-width="22"/>
+<path d="M778 512 Q789 526 800 512 Q811 526 822 512"/>
+<ellipse cx="660" cy="530" rx="56" ry="38"/><ellipse cx="940" cy="530" rx="56" ry="38"/>
+<!-- 아이스크림 -->
+<use href="#cone" mask="url(#mCone)"/>
+<use href="#scoop"/>
+<path d="M768 612 h0.1 M830 608 h0.1 M800 592 h0.1" stroke-width="14"/>
+<use href="#pw1"/><use href="#pw2"/>
+<!-- 컵 아이스크림 -->
+<path d="M1260 900 L1400 900 L1380 1012 L1280 1012 Z"/>
+<path d="M1262 900 A68 60 0 0 1 1398 900"/>
+<!-- 사탕 -->
+<circle cx="300" cy="560" r="55"/>
+<path d="M300 615 L300 1012"/>
+<!-- 반짝이 -->
+<path d="M1300 420 Q1308 452 1340 460 Q1308 468 1300 500 Q1292 468 1260 460 Q1292 452 1300 420 Z"/>
+<path d="M240 1100 L252 1070 L260 1100 L270 1066 L280 1100"/>
+</g>
+</svg>

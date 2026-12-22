@@ -43,6 +43,10 @@
         if (i < last && !mask[i + w] && !lab[i + w]) { lab[i + w] = n; stack[sp++] = i + w; }
       }
     }
+    // 30점 미만 티끌 칸은 선으로 돌린다(렌더·사진 잡음으로 생긴 못 칠하는 흰 점 방지). ownerMap 이 옆 칸에 붙인다.
+    var size = new Int32Array(n + 1);
+    for (s = 0; s < w * h; s++) size[lab[s]]++;
+    for (s = 0; s < w * h; s++) if (size[lab[s]] < 30) lab[s] = 0;
     return lab;
   }
 

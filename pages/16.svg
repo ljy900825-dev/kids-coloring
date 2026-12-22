@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<circle id="head" cx="800" cy="470" r="150"/>
+<path id="ear1" d="M690 370 C640 360 600 420 610 520 C618 590 660 610 690 580 C710 540 712 440 690 370 Z"/>
+<path id="ear2" d="M910 370 C960 360 1000 420 990 520 C982 590 940 610 910 580 C890 540 888 440 910 370 Z"/>
+<ellipse id="body" cx="800" cy="690" rx="125" ry="95"/>
+<rect id="box" x="560" y="680" width="480" height="300" rx="10"/>
+<ellipse id="pw1" cx="722" cy="690" rx="44" ry="30"/>
+<ellipse id="pw2" cx="878" cy="690" rx="44" ry="30"/>
+<rect id="lid" x="1110" y="905" width="320" height="75" rx="10" transform="rotate(-10 1110 980)"/>
+<path id="lp1" d="M1255 868 C1208 820 1163 830 1173 870 C1181 905 1223 895 1255 868 Z"/>
+<path id="lp2" d="M1255 868 C1293 812 1343 818 1338 858 C1333 895 1288 892 1255 868 Z"/>
+<circle id="knot" cx="1255" cy="868" r="24"/>
+<mask id="mEarH" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#ear1" fill="#000"/><use href="#ear2" fill="#000"/></mask>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><use href="#box" fill="#000"/><use href="#pw1" fill="#000"/><use href="#pw2" fill="#000"/><use href="#ear1" fill="#000"/><use href="#ear2" fill="#000"/></mask>
+<mask id="mBox" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#pw1" fill="#000"/><use href="#pw2" fill="#000"/></mask>
+<mask id="mLoop" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#knot" fill="#000"/></mask>
+<mask id="mLidT" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#knot" fill="#000"/><use href="#lp1" fill="#000"/><use href="#lp2" fill="#000"/></mask>
+<mask id="mFloor" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#lid" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 바닥 -->
+<path d="M-20 980 L1620 980" mask="url(#mFloor)"/>
+<!-- 하트·별·색종이 -->
+<path d="M240 330 C160 275 175 215 240 255 C305 215 320 275 240 330 Z"/>
+<path d="M1370 178 L1392 218 L1437 226 L1405 259 L1411 305 L1370 285 L1329 305 L1335 259 L1303 226 L1348 218 Z"/>
+<path d="M300 620 Q308 652 340 660 Q308 668 300 700 Q292 668 260 660 Q292 652 300 620 Z"/>
+<path d="M1260 560 Q1268 592 1300 600 Q1268 608 1260 640 Q1252 608 1220 600 Q1252 592 1260 560 Z"/>
+<path d="M470 170 L500 190 M1100 140 L1120 175 M160 500 L195 510 M1480 470 L1450 495 M560 330 Q575 310 590 330 M1060 300 Q1075 280 1090 300"/>
+<!-- 강아지 몸 -->
+<use href="#body" mask="url(#mBody)"/>
+<!-- 상자 -->
+<use href="#box" mask="url(#mBox)"/>
+<path d="M770 680 L770 980 M830 680 L830 980" mask="url(#mBox)"/>
+<use href="#pw1"/><use href="#pw2"/>
+<path d="M705 708 L705 718 M722 712 L722 720 M739 708 L739 718 M861 708 L861 718 M878 712 L878 720 M895 708 L895 718"/>
+<!-- 머리 -->
+<use href="#head" mask="url(#mEarH)"/>
+<use href="#ear1"/><use href="#ear2"/>
+<path d="M750 455 h0.1" stroke-width="32"/><path d="M850 455 h0.1" stroke-width="32"/>
+<ellipse cx="800" cy="535" rx="66" ry="48"/>
+<path d="M800 515 h0.1" stroke-width="38"/>
+<path d="M800 530 L800 550 M770 552 Q785 568 800 550 Q815 568 830 552"/>
+<!-- 뚜껑·리본 -->
+<use href="#lid" mask="url(#mLidT)"/>
+<g mask="url(#mLoop)">
+<use href="#lp1"/>
+<use href="#lp2"/>
+</g>
+<use href="#knot"/>
+</g>
+</svg>

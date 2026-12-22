@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<path id="house" d="M600 1000 C450 985 340 810 360 630 C375 480 480 410 600 410 C720 410 825 480 840 630 C860 810 750 985 600 1000 Z"/>
+<path id="calyx" d="M450 445 L410 380 L505 405 L540 330 L600 395 L660 330 L695 405 L790 380 L750 445 Q600 480 450 445 Z"/>
+<path id="head" d="M995 445 Q1018 412 1040 430 Q1065 398 1090 425 Q1115 398 1140 430 Q1162 412 1185 445 A95 95 0 0 1 995 445 Z"/>
+<path id="hair" d="M995 445 A95 95 0 0 1 1185 445 Q1162 412 1140 430 Q1115 398 1090 425 Q1065 398 1040 430 Q1018 412 995 445 Z"/>
+<path id="dress" d="M1050 525 L1130 525 L1195 765 A36 30 0 0 1 1125 780 A36 30 0 0 1 1055 780 A36 30 0 0 1 985 765 Z"/>
+<rect id="arm1" x="1055" y="545" width="170" height="40" rx="20" transform="rotate(130 1075 565)"/>
+<rect id="arm2" x="1090" y="555" width="170" height="40" rx="20" transform="rotate(-25 1110 575)"/>
+<rect id="leg1" x="1046" y="760" width="36" height="170" rx="18"/>
+<rect id="leg2" x="1098" y="760" width="36" height="170" rx="18"/>
+<ellipse id="sh1" cx="1048" cy="940" rx="34" ry="22"/>
+<ellipse id="sh2" cx="1132" cy="940" rx="34" ry="22"/>
+<mask id="mHouse" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#calyx" fill="#000"/></mask>
+<mask id="mStem" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#calyx" fill="#000"/></mask>
+<mask id="mGround" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#house" fill="#000"/></mask>
+<mask id="mBun" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><use href="#dress" fill="#000"/><use href="#arm1" fill="#000"/><use href="#arm2" fill="#000"/></mask>
+<mask id="mWing" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#dress" fill="#000"/><use href="#head" fill="#000"/><use href="#arm1" fill="#000"/><use href="#arm2" fill="#000"/></mask>
+<mask id="mDress" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/></mask>
+<mask id="mArm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><use href="#dress" fill="#000"/></mask>
+<mask id="mLeg" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#dress" fill="#000"/><use href="#sh1" fill="#000"/><use href="#sh2" fill="#000"/></mask>
+<mask id="mWand" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#arm2" fill="#000"/></mask>
+<mask id="mHead" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#hair" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 땅·구름 -->
+<path d="M-20 990 L1620 990" mask="url(#mGround)"/>
+<path d="M120 210 A30 30 0 0 1 150 160 A55 55 0 0 1 250 150 A40 40 0 0 1 310 195 A25 25 0 0 1 300 240 L140 240 A25 25 0 0 1 120 210 Z"/>
+<!-- 딸기 집 -->
+<path d="M585 410 L585 290 Q600 270 615 290 L615 410" mask="url(#mStem)"/>
+<use href="#house" mask="url(#mHouse)"/>
+<use href="#calyx"/>
+<circle cx="600" cy="640" r="62"/><path d="M538 640 L662 640 M600 578 L600 702"/>
+<path d="M550 975 L550 870 A50 50 0 0 1 650 870 L650 975 Z"/>
+<path d="M632 925 h0.1" stroke-width="16"/>
+<path d="M455 560 h0.1 M745 560 h0.1 M430 700 h0.1 M770 700 h0.1 M470 830 h0.1 M730 830 h0.1 M520 500 h0.1 M680 500 h0.1 M600 520 h0.1 M480 920 h0.1 M720 920 h0.1" stroke-width="16"/>
+<g transform="translate(1090 962) scale(1.25) translate(-1090 -962)" stroke-width="7.2">
+<!-- 날개 -->
+<g mask="url(#mWing)">
+<ellipse cx="980" cy="605" rx="95" ry="58" transform="rotate(-20 980 605)"/>
+<ellipse cx="1200" cy="605" rx="95" ry="58" transform="rotate(20 1200 605)"/>
+</g>
+<!-- 다리 -->
+<g mask="url(#mLeg)"><use href="#leg1"/><use href="#leg2"/></g>
+<use href="#sh1"/><use href="#sh2"/>
+<!-- 옷 -->
+<use href="#dress" mask="url(#mDress)"/>
+<!-- 팔·요술봉 -->
+<path d="M1246 512 L1276 426" mask="url(#mWand)"/>
+<path d="M1280 300 L1297 345 L1345 347 L1307 376 L1321 422 L1280 395 L1239 422 L1253 376 L1215 347 L1263 345 Z"/>
+<g mask="url(#mArm)"><use href="#arm1"/><use href="#arm2"/></g>
+<!-- 머리 -->
+<path d="M982 440 A108 112 0 0 1 1198 440 L1198 485 A28 28 0 0 1 1145 495 L1035 495 A28 28 0 0 1 982 485 Z" mask="url(#mBun)"/>
+<use href="#head"/>
+<path d="M1055 470 h0.1" stroke-width="21"/><path d="M1125 470 h0.1" stroke-width="21"/>
+<path d="M1072 500 Q1090 516 1108 500"/>
+<ellipse cx="1046" cy="494" rx="19" ry="12"/><ellipse cx="1134" cy="494" rx="19" ry="12"/>
+</g>
+<!-- 꽃 -->
+<circle cx="200" cy="860" r="24"/><path d="M200 915 L200 990"/>
+<path d="M200 805 A30 30 0 0 1 247.6 832.5 A30 30 0 0 1 247.6 887.5 A30 30 0 0 1 200 915 A30 30 0 0 1 152.4 887.5 A30 30 0 0 1 152.4 832.5 A30 30 0 0 1 200 805 Z"/>
+<path d="M1400 800 Q1408 832 1440 840 Q1408 848 1400 880 Q1392 848 1360 840 Q1392 832 1400 800 Z"/>
+</g>
+</svg>

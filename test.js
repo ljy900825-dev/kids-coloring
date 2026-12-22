@@ -134,3 +134,14 @@ console.log('통과: 그늘 사진 — 밝은 쪽 선 놓침 ' + missedL + ', �
   '점 (예전 고정 문턱이면 ' + oldFalse + '점), SVG 어긋난 점 ' + sBad + ', 자르기 좌표 6가지');
 console.log('통과: 지우개가 다른 칸 바꾼 점 ' + eraseOther + '개(A 안 ' + erased + '점 지움), 칠하고 되돌린 차이 ' + undoDiff +
   '점, 전체 지우기 되돌린 차이 ' + clearDiff + '점');
+
+// 티끌 칸: 선으로 둘러싸인 2×2 구멍은 칸이 되지 않는다(선으로 돌아감).
+(function () {
+  var w = 20, h = 20, m = new Uint8Array(w * h);
+  for (var y = 8; y < 12; y++) for (var x = 8; x < 12; x++) m[y * w + x] = 1;
+  m[9 * w + 9] = m[9 * w + 10] = m[10 * w + 9] = m[10 * w + 10] = 0;
+  var l = P.labelRegions(m, w, h);
+  assert.strictEqual(l[9 * w + 9], 0);
+  assert.ok(l[0] > 0);
+  console.log('통과: 티끌 칸은 선으로');
+})();

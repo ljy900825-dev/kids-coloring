@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<ellipse id="head" cx="800" cy="480" rx="225" ry="150"/>
+<ellipse id="body" cx="800" cy="730" rx="205" ry="185"/>
+<path id="crown" d="M740 345 L732 238 L774 288 L800 222 L826 288 L868 238 L860 345 Q800 360 740 345 Z"/>
+<path id="lotus" d="M1340 925 C1290 920 1265 880 1280 845 C1300 850 1320 860 1330 875 C1330 845 1335 825 1340 812 C1345 825 1350 845 1350 875 C1360 860 1380 850 1400 845 C1415 880 1390 920 1340 925 Z"/>
+<ellipse id="lg1" cx="615" cy="860" rx="95" ry="58"/>
+<ellipse id="lg2" cx="985" cy="860" rx="95" ry="58"/>
+<ellipse id="hd1" cx="690" cy="745" rx="42" ry="32"/>
+<ellipse id="hd2" cx="910" cy="745" rx="42" ry="32"/>
+<ellipse id="pad" cx="800" cy="935" rx="330" ry="75"/>
+<mask id="mBump" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/></mask>
+<mask id="mHead" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#crown" fill="#000"/></mask>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><use href="#lg1" fill="#000"/><use href="#lg2" fill="#000"/><use href="#hd1" fill="#000"/><use href="#hd2" fill="#000"/></mask>
+<mask id="mLotus" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#lotus" fill="#000"/></mask>
+<mask id="mPad" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#body" fill="#000"/><use href="#lg1" fill="#000"/><use href="#lg2" fill="#000"/></mask>
+<mask id="mWater" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><rect width="1600" height="1200" fill="#fff"/><use href="#head" fill="#000"/><use href="#body" fill="#000"/><use href="#lg1" fill="#000"/><use href="#lg2" fill="#000"/></mask>
+</defs>
+<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<!-- 해 -->
+<circle cx="1420" cy="160" r="75"/>
+<path d="M1420 55 L1420 25 M1525 160 L1555 160 M1494 86 L1515 65 M1346 86 L1325 65 M1494 234 L1515 255 M1315 160 L1285 160"/>
+<!-- 물 -->
+<path d="M-20 640 C200 615 400 665 600 640 C800 615 1000 665 1200 640 C1400 615 1500 650 1620 640" mask="url(#mWater)"/>
+<path d="M120 760 Q160 740 200 760 M260 1080 Q300 1060 340 1080 M1260 1090 Q1300 1070 1340 1090 M1380 760 Q1420 740 1460 760"/>
+<!-- 부들 -->
+<path d="M200 640 L200 420 M290 640 L290 470"/>
+<rect x="172" y="300" width="56" height="130" rx="28"/>
+<rect x="262" y="350" width="56" height="130" rx="28"/>
+<!-- 작은 연잎과 꽃 -->
+<path d="M1340 965 L1215 935 C1240 905 1300 898 1350 898 C1440 898 1510 915 1510 945 C1510 985 1430 1005 1350 1005 C1260 1005 1195 985 1200 955 Z" mask="url(#mLotus)"/>
+<use href="#lotus"/>
+<!-- 연잎 -->
+<use href="#pad" mask="url(#mPad)"/>
+<!-- 개구리 -->
+<use href="#body" mask="url(#mBody)"/>
+<ellipse cx="800" cy="770" rx="118" ry="105" mask="url(#mBody)"/>
+<use href="#lg1"/><use href="#lg2"/>
+<use href="#hd1"/><use href="#hd2"/>
+<g mask="url(#mBump)">
+<circle cx="652" cy="338" r="66"/><circle cx="948" cy="338" r="66"/>
+</g>
+<path d="M628 335 Q652 310 676 335"/><path d="M924 335 Q948 310 972 335"/>
+<use href="#head" mask="url(#mHead)"/>
+<use href="#crown"/>
+<circle cx="800" cy="314" r="17"/>
+<path d="M715 515 Q800 585 885 515"/>
+<ellipse cx="650" cy="500" rx="34" ry="21"/><ellipse cx="950" cy="500" rx="34" ry="21"/>
+</g>
+</svg>
