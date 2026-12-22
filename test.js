@@ -142,13 +142,35 @@ console.log('통과: 그늘 사진 — 밝은 쪽 선 놓침 ' + missedL + ', �
 console.log('통과: 지우개가 다른 칸 바꾼 점 ' + eraseOther + '개(A 안 ' + erased + '점 지움), 칠하고 되돌린 차이 ' + undoDiff +
   '점, 전체 지우기 되돌린 차이 ' + clearDiff + '점');
 
-// 티끌 칸: 선으로 둘러싸인 2×2 구멍은 칸이 되지 않는다(선으로 돌아감).
+// 티끌 칸: 5px 두께 고리 안 5×5 구멍(25점 < 30)은 칸이 되지 않고, ownerMap 뒤엔 전부 이웃 칸(바깥) 소유.
 (function () {
-  var w = 20, h = 20, m = new Uint8Array(w * h);
-  for (var y = 8; y < 12; y++) for (var x = 8; x < 12; x++) m[y * w + x] = 1;
-  m[9 * w + 9] = m[9 * w + 10] = m[10 * w + 9] = m[10 * w + 10] = 0;
-  var l = P.labelRegions(m, w, h);
-  assert.strictEqual(l[9 * w + 9], 0);
-  assert.ok(l[0] > 0);
-  console.log('통과: 티끌 칸은 선으로');
+  var w = 40, h = 40, m = new Uint8Array(w * h);
+  for (var y = 10; y < 25; y++) for (var x = 10; x < 25; x++) m[y * w + x] = 1;
+  for (y = 15; y < 20; y++) for (x = 15; x < 20; x++) m[y * w + x] = 0;
+  var l = P.labelRegions(m, w, h), o = P.ownerMap(l, w, h, m), bad = 0, oldBad = 0, oldO = P.ownerMap(l, w, h);
+  assert.strictEqual(l[17 * w + 17], 0, '구멍은 칸 번호 없음');
+  for (y = 15; y < 20; y++) for (x = 15; x < 20; x++) {
+    if (o[y * w + x] !== l[0] || !l[0]) bad++;
+    if (!oldO[y * w + x]) oldBad++;
+  }
+  assert.ok(oldBad > 0, '검사가 의미 있음: mask 없이(예전 2px 제한)는 못 칠하는 점 ' + oldBad + '개');
+  assert.strictEqual(bad, 0, '구멍 25점 모두 이웃 칸 소유');
+  assert.strictEqual(o[12 * w + 12], 0, '고리 속 선 점(칸에서 2px 밖)은 그대로 소유 없음');
+  console.log('통과: 티끌 칸 — 두꺼운 선 속 5×5 구멍 못 칠하는 점 ' + bad + '개 (예전 ' + oldBad + '개)');
+})();
+
+// 자른 사진 여백: 어두운 종이(90) 오른쪽에 여백. 흰 여백이면 걸친 블록의 종이가 선, 평균색 여백이면 0점.
+(function () {
+  var w = 64, h = 32, split = 40;
+  function run(margin) {
+    var px = new Uint8Array(w * h * 4), n = 0;
+    for (var i = 0; i < w * h; i++) { px[i * 4] = px[i * 4 + 1] = px[i * 4 + 2] = i % w < split ? 90 : margin; px[i * 4 + 3] = 255; }
+    var lm = P.lineMask(P.inkMap(px, w, h));
+    for (i = 0; i < w * h; i++) if (i % w < split && lm[i]) n++;
+    return n;
+  }
+  var white = run(255), mean = run(90);
+  assert.ok(white > 0, '검사가 의미 있음: 흰 여백이면 종이 ' + white + '점이 선');
+  assert.strictEqual(mean, 0, '고른 그늘 종이 + 평균색 여백이면 종이가 선으로 잡힌 점 0개');
+  console.log('통과: 자른 사진 여백(고른 그늘) — 평균색 여백 종이가 선 ' + mean + '점 (흰 여백이면 ' + white + '점)');
 })();

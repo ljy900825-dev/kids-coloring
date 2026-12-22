@@ -28,7 +28,9 @@
   @keyframes shake { 25% { transform: rotate(-14deg) scale(1.15); } 75% { transform: rotate(14deg) scale(1.15); } }
   .big { width: 88px; height: 88px; font-size: 48px; border-radius: 24px; border: 0; padding: 0; background: #fff; box-shadow: 0 3px 8px #0003; }
   #who { position: fixed; left: 0; bottom: 0; min-width: 56px; height: 56px; padding: 0 8px; box-sizing: border-box;
-    display: flex; align-items: center; justify-content: center; font-size: 22px; opacity: .55; touch-action: none; }
+    display: flex; align-items: center; justify-content: center; font-size: 22px; opacity: .55; pointer-events: none; }
+  #fset { position: fixed; left: 0; bottom: 0; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; opacity: .35; touch-action: none; z-index: 1; }
   .del { position: absolute; top: 8px; right: 8px; z-index: 1; }
   #pick { position: fixed; inset: 0; overflow-y: auto; touch-action: pan-y; box-sizing: border-box; padding: 4vmin; gap: 4vmin;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: max-content; align-content: start; } /* max-content: 줄이 많을 때 줄 높이가 눌려 타일이 겹치지 않게 */
@@ -43,7 +45,7 @@
   #pick, #crop { display: none; }
   body[data-v=pick] #pick { display: grid; }
   body[data-v=crop] #crop { display: block; }
-  body:not([data-v=paint]) #stage, body:not([data-v=paint]) #side, body:not([data-v=paint]) #tools, body:not([data-v=paint]) #who { display: none; }
+  body:not([data-v=paint]) #stage, body:not([data-v=paint]) #side, body:not([data-v=paint]) #tools, body:not([data-v=paint]) #who, body:not([data-v=pick]) #fset { display: none; }
   @media (orientation: portrait) {
     body { flex-direction: column; }
     #stage { height: auto; width: min(94vw, (100vh - 320px) * 4 / 3); }
@@ -61,6 +63,7 @@
 <div id="stage"><canvas id="paint" width="1600" height="1200"></canvas><canvas id="lines" width="1600" height="1200"></canvas></div>
 <div id="side"><button class="big" id="back">🏠</button><div id="palette"></div></div>
 <div id="who"></div>
+<div id="fset"></div>
 <script src="paint.js"></script>
 <script>
 const W = 1600, H = 1200, CROP_BAR = 120;
@@ -75,16 +78,18 @@ let key = null, dirty = false, timer = 0, urls = [];
 // 되돌리기: 획마다 바뀐 사각형의 획 전 점만 보관(최근 20개). before = 획 시작 때 그림 사본(하나를 계속 씀).
 let brush = 28, hist = [], strokeRect = null, armT = 0;
 const before = new Uint8ClampedArray(W * H * 4);
-// 부모용 길게 누르기(1.5초). 떼거나 스크롤(pointercancel)·밖으로 나가면 취소.
-function hold(el, fn) {
+// 부모용 길게 누르기(기본 1.5초). 떼거나 스크롤(pointercancel)·밖으로 나가면 취소.
+function hold(el, fn, ms = 1500) {
   let t = 0;
-  el.addEventListener('pointerdown', () => { clearTimeout(t); t = setTimeout(fn, 1500); });
+  el.addEventListener('pointerdown', () => { clearTimeout(t); t = setTimeout(fn, ms); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => el.addEventListener(n, () => clearTimeout(t)));
 }
-// 손가락도 칠하기(부모 설정): 입력 표시 #who 를 길게 누르면 켜고/끔. 켜져 있으면 ✋ 가 같이 보인다.
+// 손가락도 칠하기(부모 설정): 도안 고르기 화면 왼쪽 아래 #fset 을 3초 길게 누르면 켜고/끔(✋ 켬, ✏️ 끔).
+// 색칠 화면에선 바꿀 수 없다(펜 쥔 손바닥이 구석에 얹혀 켜지지 않게). 켜져 있으면 색칠 화면 #who 에 ✋ 가 같이 보인다.
 let finger = localStorage.getItem('finger') === '1', icon = '';
-function showWho() { who.textContent = icon + (finger ? '✋' : ''); }
-hold(who, () => { finger = !finger; localStorage.setItem('finger', finger ? '1' : ''); showWho(); });
+const fset = document.getElementById('fset');
+function showWho() { who.textContent = icon + (finger ? '✋' : ''); fset.textContent = finger ? '✋' : '✏️'; }
+hold(fset, () => { finger = !finger; localStorage.setItem('finger', finger ? '1' : ''); showWho(); }, 3000);
 showWho();
 
 // 색 12개와 지우개(=흰색)는 한 묶음: 고른 것 하나만 .on. 색을 고르면 지우개는 저절로 꺼진다.
@@ -158,30 +163,38 @@ const url = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
 navigator.storage?.persist?.();
 
 // 칠 캔버스를 지금 도안 키로 저장. 바뀐 게 있을 때만(불러오는 중 흰 캔버스로 덮어쓰지 않게).
+// toBlob 은 부르는 순간의 그림을 뜬다. 쓰기는 앞 저장 뒤로 줄 세우고, saving 은 마지막 저장까지 끝나는 약속(바뀐 게 없어도 그것을 돌려줌).
+// 실패하거나 blob 이 없으면 저장하지 않고, 그 도안이 아직 열려 있으면 dirty 를 되돌려 다음에 다시 저장.
+let saving = Promise.resolve(), seq = 0;
 function save() {
   clearTimeout(timer);
-  if (!dirty) return Promise.resolve();
+  if (!dirty) return saving;
   dirty = false;
-  const k = key;
-  return new Promise(ok => paintCv.toBlob(ok, 'image/png'))
-    .then(b => idb('paints', 'readwrite', s => s.put(b, k))).catch(() => {});
+  const k = key, n = seq, blob = new Promise(ok => paintCv.toBlob(ok, 'image/png'));
+  return saving = Promise.all([blob, saving]).then(([b]) => {
+    if (!(b instanceof Blob)) throw 0;
+    return idb('paints', 'readwrite', s => s.put(b, k));
+  }).catch(() => { if (seq === n) dirty = true; });
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 addEventListener('pagehide', save);
 
 // 도안 고르기: 기본 01~16(없는 건 숨김) → 불러온 도안 → ＋. 타일 = 칠 그림 위에 도안을 곱하기로 겹침.
 async function showPick() {
+  if (active !== null) finish(); // 🏠 를 누른 순간까지 그은 획을 넣고
+  own = null; // 저장을 기다리는 동안 더 칠하지 못하게
   await save();
   const [pk, pv, ak, av] = await Promise.all([all('pages', 'getAllKeys'), all('pages', 'getAll'), all('paints', 'getAllKeys'), all('paints', 'getAll')]);
   const art = new Map(ak.map((k, i) => [k, av[i]]));
   urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+  // 기본 도안 수 16 은 sw.js FILES 에도 있다 — 바꾸면 같이 바꾼다.
   const list = Array.from({ length: 16 }, (_, i) => 'pages/' + String(i + 1).padStart(2, '0') + '.svg').map(p => [p, p])
-    .concat(pk.map((k, i) => ['u' + k, url(pv[i])]));
+    .concat(pk.map((k, i) => ['u' + k, pv[i]]).filter(([, b]) => b instanceof Blob).map(([k, b]) => [k, url(b)]));
   pick.textContent = '';
   for (const [k, src] of list) {
     const t = pick.appendChild(document.createElement('div'));
     t.className = 'tile';
-    if (art.has(k)) t.appendChild(new Image()).src = url(art.get(k));
+    if (art.get(k) instanceof Blob) t.appendChild(new Image()).src = url(art.get(k)); // 깨진 값은 건너뜀
     const im = t.appendChild(new Image());
     im.onerror = () => t.remove();
     im.src = src;
@@ -212,19 +225,22 @@ function showTrash(t, k) {
     showPick();
   };
   const tm = setTimeout(() => { if (trash === b) dropTrash(); }, 3000);
-  b.onpointerdown = () => clearTimeout(tm); // 누르는 도중 3초가 지나 사라지지 않게
+  b.onpointerdown = e => { e.stopPropagation(); clearTimeout(tm); }; // 누르는 도중 3초가 지나 사라지지 않게, 타일 길게 누르기가 다시 걸리지 않게
 }
 
 // 도안 열기: 1600×1200 오프스크린 → 잉크 양 → 선 → 칸 번호 → 소유표. 선 캔버스는 검정+알파=잉크 양.
+// seq: open 마다 올라가는 순번. 늦게 끝난 옛 로드(같은 도안을 두 번 연 경우 포함)는 아무것도 하지 않는다.
 function open(k, src) {
+  save(); // 같은 도안을 빨리 다시 열어도 그 사이 칠한 것이 저장된 뒤 읽히게
+  const n = ++seq;
   key = k; own = null; dirty = false; active = null; hist = []; strokeRect = null;
   document.body.dataset.v = 'paint';
   pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, W, H);
   lctx.clearRect(0, 0, W, H);
-  const art = idb('paints', 'readonly', s => s.get(k)).catch(() => null), page = new Image();
+  const art = saving.then(() => idb('paints', 'readonly', s => s.get(k))).catch(() => null), page = new Image();
   page.onload = async () => {
-    const a = await art, bmp = a && await createImageBitmap(a).catch(() => null);
-    if (key !== k) return; // 그 사이 다른 도안을 열었음
+    const a = await art, bmp = a instanceof Blob && await createImageBitmap(a).catch(() => null);
+    if (seq !== n) return; // 그 사이 다른(또는 같은) 도안을 다시 열었음
     const off = document.createElement('canvas');
     off.width = W; off.height = H;
     const octx = off.getContext('2d');
@@ -235,8 +251,10 @@ function open(k, src) {
     lctx.putImageData(li, 0, 0);
     if (bmp) pctx.drawImage(bmp, 0, 0);
     img = pctx.getImageData(0, 0, W, H);
-    own = Paint.ownerMap(Paint.labelRegions(Paint.lineMask(ink), W, H), W, H);
+    const mask = Paint.lineMask(ink);
+    own = Paint.ownerMap(Paint.labelRegions(mask, W, H), W, H, mask);
   };
+  page.onerror = () => { if (seq === n) showPick(); }; // 도안이 안 열리면 빈 화면에 갇히지 않게
   page.src = src;
 }
 
@@ -248,7 +266,7 @@ function cropLayout() {
   cropCv.width = innerWidth * d; cropCv.height = innerHeight * d;
   cctx.setTransform(d, 0, 0, d, 0, 0);
   box = Paint.containBox(src.width, src.height, innerWidth, innerHeight - CROP_BAR);
-  sel = null;
+  sel = null; dragId = null;
   drawCrop();
 }
 function drawCrop() {
@@ -266,14 +284,15 @@ async function startCrop(f) {
   document.body.dataset.v = 'crop';
   cropLayout();
 }
-addEventListener('resize', () => { if (document.body.dataset.v === 'crop') cropLayout(); });
+addEventListener('resize', () => { if (document.body.dataset.v === 'crop' && src) cropLayout(); });
 cropCv.addEventListener('pointerdown', e => {
+  if (!src) return; // ✔ 뒤 저장을 기다리는 중
   dragId = e.pointerId; sel = [e.clientX, e.clientY, e.clientX, e.clientY];
   cropCv.setPointerCapture(e.pointerId);
   drawCrop();
 });
 cropCv.addEventListener('pointermove', e => {
-  if (e.pointerId !== dragId) return;
+  if (e.pointerId !== dragId || !src || !sel) return;
   sel[2] = e.clientX; sel[3] = e.clientY;
   drawCrop();
 });
@@ -283,14 +302,22 @@ document.getElementById('cropNo').onclick = () => { src?.close(); src = null; sh
 document.getElementById('cropOk').onclick = async () => {
   if (!src) return; // 두 번 누름
   const r = Paint.cropRect(sel, box, src.width, src.height), b = Paint.containBox(r.w, r.h, W, H);
+  for (const k in b) b[k] = Math.round(b[k]); // 정수 경계: 흰 밑판·여백이 반투명 테로 섞이지 않게
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const x = c.getContext('2d');
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
   x.drawImage(src, r.x, r.y, r.w, r.h, b.x, b.y, b.w, b.h);
+  // 여백은 흰색 대신 잘린 그림의 평균색으로: 그늘진 종이 사진이 흰 여백과 걸친 32px 블록에서 선으로 잡혀 검은 띠가 되지 않게.
+  // shortcut: 그늘이 고르지 않아 가장자리 종이가 평균의 약 0.6배보다 어두우면 아직 띠가 생긴다, 자주 보이면 여백마다 맞닿은 가장자리 줄의 색으로 채운다.
+  const d = x.getImageData(b.x, b.y, b.w, b.h).data, m = [0, 0, 0];
+  for (let i = 0; i < d.length; i += 4) { m[0] += d[i]; m[1] += d[i + 1]; m[2] += d[i + 2]; }
+  x.fillStyle = 'rgb(' + m.map(v => Math.round(v * 4 / d.length)) + ')'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#fff'; x.fillRect(b.x, b.y, b.w, b.h); // 투명 PNG 는 지금처럼 흰 바탕 위에
+  x.drawImage(src, r.x, r.y, r.w, r.h, b.x, b.y, b.w, b.h);
   src.close(); src = null;
   const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
-  try { open('u' + await idb('pages', 'readwrite', s => s.add(blob)), url(blob)); } catch { showPick(); }
+  try { if (!blob) throw 0; open('u' + await idb('pages', 'readwrite', s => s.add(blob)), url(blob)); } catch { showPick(); }
 };
 
 function toXY(e) {
@@ -318,12 +345,13 @@ function end(e) {
 ['pointerdown', 'pointermove'].forEach(t => document.addEventListener(t, e => Paint.allowPaint(gate, e.pointerType), true));
 
 paintCv.addEventListener('pointerdown', e => {
+  if (e.button > 0) return; // 마우스 오른쪽·가운데, 펜 옆 버튼은 칠하지 않음
   if (!own || !Paint.allowPaint(gate, e.pointerType, finger)) return;
   if (active !== null && !(e.pointerType === 'pen' && activeType !== 'pen')) return; // 한 번에 한 포인터, 펜은 먼저 닿은 손바닥을 밀어낸다
-  const p = toXY(e);
-  region = Paint.regionAt(own, W, H, p.x, p.y, 12);
-  if (!region) return; // 선 위인데 가까운 칸도 없으면 그 획은 무시
+  const p = toXY(e), r = Paint.regionAt(own, W, H, p.x, p.y, 12);
+  if (!r) return; // 선 위인데 가까운 칸도 없으면 그 획은 무시(살아 있는 획의 칸은 그대로)
   if (active !== null) finish(); // 밀려난 손바닥 획도 따로 기록
+  region = r;
   before.set(img.data);
   active = e.pointerId; activeType = e.pointerType; last = p;
   paintCv.setPointerCapture(e.pointerId);

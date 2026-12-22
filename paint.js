@@ -43,7 +43,7 @@
         if (i < last && !mask[i + w] && !lab[i + w]) { lab[i + w] = n; stack[sp++] = i + w; }
       }
     }
-    // 30점 미만 티끌 칸은 선으로 돌린다(렌더·사진 잡음으로 생긴 못 칠하는 흰 점 방지). ownerMap 이 옆 칸에 붙인다.
+    // 30점 미만 티끌 칸은 선으로 돌린다(렌더·사진 잡음으로 생긴 못 칠하는 흰 점 방지). ownerMap(mask 와 함께)이 가장 가까운 칸에 붙인다.
     var size = new Int32Array(n + 1);
     for (s = 0; s < w * h; s++) size[lab[s]]++;
     for (s = 0; s < w * h; s++) if (size[lab[s]] < 30) lab[s] = 0;
@@ -51,19 +51,25 @@
   }
 
   // 칸 번호 + 칸에서 2px 이내 선 점을 가장 먼저 닿은 칸 소유로(선 가장자리 흰 테 방지). 로드 때 한 번.
-  function ownerMap(lab, w, h) {
-    var own = Int32Array.from(lab), d = new Uint8Array(w * h), q = new Int32Array(w * h), head = 0, tail = 0;
-    for (var i = 0; i < w * h; i++) if (lab[i]) q[tail++] = i;
-    while (head < tail) {
-      var j = q[head++];
-      if (d[j] === 2) continue;
-      var x = j % w, nb = [x > 0 ? j - 1 : -1, x < w - 1 ? j + 1 : -1, j - w, j + w];
-      for (var k = 0; k < 4; k++) {
-        var n = nb[k];
-        if (n < 0 || n >= w * h || own[n]) continue;
-        own[n] = own[j]; d[n] = d[j] + 1; q[tail++] = n;
+  // mask(선 마스크)를 주면 티끌 점(선이 아닌데 칸 번호 0)은 거리 제한 없이 가장 가까운 칸 소유로(두꺼운 선 속 구멍도 칠해지게).
+  function ownerMap(lab, w, h, mask) {
+    function grow(limit) {
+      var own = Int32Array.from(lab), d = new Uint8Array(w * h), q = new Int32Array(w * h), head = 0, tail = 0;
+      for (var i = 0; i < w * h; i++) if (lab[i]) q[tail++] = i;
+      while (head < tail) {
+        var j = q[head++];
+        if (d[j] === limit) continue;
+        var x = j % w, nb = [x > 0 ? j - 1 : -1, x < w - 1 ? j + 1 : -1, j - w, j + w];
+        for (var k = 0; k < 4; k++) {
+          var n = nb[k];
+          if (n < 0 || n >= w * h || own[n]) continue;
+          own[n] = own[j]; d[n] = d[j] + 1; q[tail++] = n;
+        }
       }
+      return own;
     }
+    var own = grow(2), far = null;
+    if (mask) for (var i = 0; i < w * h; i++) if (!mask[i] && !lab[i]) { far = far || grow(-1); own[i] = far[i]; }
     return own;
   }
 
