@@ -179,7 +179,7 @@ function save() {
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 addEventListener('pagehide', save);
 
-// 도안 고르기: 기본 01~16(없는 건 숨김) → 불러온 도안 → ＋. 타일 = 칠 그림 위에 도안을 곱하기로 겹침.
+// 도안 고르기: 기본 01~20(없는 건 숨김) → 불러온 도안 → ＋. 타일 = 칠 그림 위에 도안을 곱하기로 겹침.
 async function showPick() {
   if (active !== null) finish(); // 🏠 를 누른 순간까지 그은 획을 넣고
   own = null; // 저장을 기다리는 동안 더 칠하지 못하게
@@ -187,8 +187,8 @@ async function showPick() {
   const [pk, pv, ak, av] = await Promise.all([all('pages', 'getAllKeys'), all('pages', 'getAll'), all('paints', 'getAllKeys'), all('paints', 'getAll')]);
   const art = new Map(ak.map((k, i) => [k, av[i]]));
   urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
-  // 기본 도안 수 16 은 sw.js FILES 에도 있다 — 바꾸면 같이 바꾼다.
-  const list = Array.from({ length: 16 }, (_, i) => 'pages/' + String(i + 1).padStart(2, '0') + '.svg').map(p => [p, p])
+  // 기본 도안 수 20 은 sw.js FILES 에도 있다 — 바꾸면 같이 바꾼다.
+  const list = Array.from({ length: 20 }, (_, i) => 'pages/' + String(i + 1).padStart(2, '0') + '.svg').map(p => [p, p])
     .concat(pk.map((k, i) => ['u' + k, pv[i]]).filter(([, b]) => b instanceof Blob).map(([k, b]) => [k, url(b)]));
   pick.textContent = '';
   for (const [k, src] of list) {
